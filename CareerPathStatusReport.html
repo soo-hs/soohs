@@ -292,13 +292,18 @@
   #roster .b.mid{background:#FFF3C4;color:#7A5D00;}
   #roster .rs-empty{padding:12px;text-align:center;color:#888;}
   #roster .rs-head{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+  #roster .rs-actions{display:flex;align-items:center;gap:8px;flex:none;margin-left:auto;}
+  #roster .rs-xls{flex:none;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.14);color:#fff;font:inherit;font-size:clamp(11px,1.9vw,13px);font-weight:700;padding:3px 12px;border-radius:999px;cursor:pointer;white-space:nowrap;}
+  #roster .rs-xls:hover{background:rgba(255,255,255,.28);}
+  #roster .rs-xls:focus-visible{outline:3px solid var(--orange);outline-offset:2px;}
   #roster .rs-toggle{flex:none;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.14);color:#fff;font:inherit;font-size:clamp(11px,1.9vw,13px);font-weight:700;padding:3px 12px;border-radius:999px;cursor:pointer;white-space:nowrap;}
   #roster .rs-toggle:hover{background:rgba(255,255,255,.28);}
   #roster .rs-toggle:focus-visible{outline:3px solid var(--orange);outline-offset:2px;}
   #roster .rs-body[hidden]{display:none;}
   /* 閉じている間：見出しを隠し、右端にボタンだけ表示 */
   #roster:not(.open) .rs-head{background:none;padding:0;margin:clamp(14px,3vw,24px) 0 0;justify-content:flex-end;border-radius:0;}
-  #roster:not(.open) .rs-head > span{display:none;}
+  #roster:not(.open) .rs-head > .rs-ttl{display:none;}
+  #roster:not(.open) #rsXls{display:none;}
   #roster:not(.open) .rs-toggle{color:var(--navy);border-color:var(--navy);background:#fff;}
   #roster:not(.open) .rs-toggle:hover{background:#EDF1F9;}
   @media print{#roster:not(.open){display:none !important;}}
@@ -595,7 +600,7 @@
   </ul>
 
   <section id="roster">
-    <h2 class="section pb rs-head" id="roster-head"><span>【学科別生徒名簿】</span><button type="button" class="rs-toggle no-print" id="rsToggle" aria-expanded="false" aria-controls="rsBody">More contents ▼</button></h2>
+    <h2 class="section pb rs-head" id="roster-head"><span class="rs-ttl">【学科別生徒名簿】</span><div class="rs-actions no-print"><button type="button" class="rs-xls no-print" id="rsXls" title="「進学・就職」「合否」のプルダウンの選択内容で、全学科の一覧をExcelでダウンロードします">Excelダウンロード ⬇</button><button type="button" class="rs-toggle no-print" id="rsToggle" aria-expanded="false" aria-controls="rsBody">More contents ▼</button></div></h2>
     <div class="rs-body" id="rsBody" hidden>
     <p class="no-print">学科別シート（S3／G3／A3／M3／B3）の生徒名簿。タブで学科を切り替え、氏名・備考の検索や、進学・就職、合否での絞り込みができる。印刷時は全学科を続けて出力する。</p>
     <div class="rs-tabs" id="rsTabs" role="tablist"></div>
@@ -664,6 +669,70 @@ function render(){
   });
 }
 render();
+
+/* ---- Excelダウンロード（全学科・進学就職/合否プルダウンで絞り込み） ---- */
+(function(){
+  var crcT=(function(){var t=[],c,n,k;for(n=0;n<256;n++){c=n;for(k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+  function crc32(u){var c=0xFFFFFFFF;for(var i=0;i<u.length;i++)c=crcT[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+  var enc=new TextEncoder();
+  function zip(files){
+    var parts=[],cd=[],off=0;
+    function u16(v){return [v&255,(v>>>8)&255];}
+    function u32(v){return [v&255,(v>>>8)&255,(v>>>16)&255,(v>>>24)&255];}
+    files.forEach(function(f){
+      var nm=enc.encode(f.name),d=enc.encode(f.data),crc=crc32(d);
+      var lh=[].concat(u32(0x04034b50),u16(20),u16(0x0800),u16(0),u16(0),u16(0x21),u32(crc),u32(d.length),u32(d.length),u16(nm.length),u16(0));
+      parts.push(new Uint8Array(lh),nm,d);
+      var ch=[].concat(u32(0x02014b50),u16(20),u16(20),u16(0x0800),u16(0),u16(0),u16(0x21),u32(crc),u32(d.length),u32(d.length),u16(nm.length),u16(0),u16(0),u16(0),u16(0),u32(0),u32(off));
+      cd.push(new Uint8Array(ch),nm);
+      off+=lh.length+nm.length+d.length;
+    });
+    var cdLen=0;cd.forEach(function(p){cdLen+=p.length;});
+    var end=[].concat(u32(0x06054b50),u16(0),u16(0),u16(files.length),u16(files.length),u32(cdLen),u32(off),u16(0));
+    return new Blob(parts.concat(cd,[new Uint8Array(end)]),{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+  }
+  var x=function(v){return String(v==null?'':v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'').replace(/[&<>"]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m];});};
+  var col=function(i){return String.fromCharCode(65+i);};
+  document.getElementById('rsXls').addEventListener('click',function(){
+    var f1=document.getElementById('rsF1').value,f2=document.getElementById('rsF2').value;
+    var H=['学科','No','氏名','進学・就職','区分','職種・学部','合否','備考（進路先）','都道府県'];
+    var out=[];
+    D.forEach(function(d){
+      d.rows.forEach(function(r){
+        if(f1&&r[2]!==f1)return;
+        if(f2==='__none'?r[5]!=='':(f2&&r[5]!==f2))return;
+        out.push([d.name+'（'+d.id+'）'].concat(r));
+      });
+    });
+    if(!out.length){window.alert('該当する生徒がいません。');return;}
+    var f2t=f2==='__none'?'未記入':f2;
+    var cond='進学・就職：'+(f1||'すべて')+'／合否：'+(f2t||'すべて');
+    var rowsXml='<row r="1" ht="20" customHeight="1">'+H.map(function(h,i){return '<c r="'+col(i)+'1" s="1" t="inlineStr"><is><t>'+x(h)+'</t></is></c>';}).join('')+'</row>';
+    out.forEach(function(r,ri){
+      var n=ri+2;
+      rowsXml+='<row r="'+n+'">'+r.map(function(v,i){
+        if(i===1&&typeof v==='number')return '<c r="'+col(i)+n+'" s="2"><v>'+v+'</v></c>';
+        return '<c r="'+col(i)+n+'" s="'+(i===1?2:0)+'" t="inlineStr"><is><t xml:space="preserve">'+x(v)+'</t></is></c>';
+      }).join('')+'</row>';
+    });
+    var widths=[18,6,16,12,20,30,9,60,12];
+    var sheet='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>'+widths.map(function(w,i){return '<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>';}).join('')+'</cols><sheetData>'+rowsXml+'</sheetData><autoFilter ref="A1:I'+(out.length+1)+'"/></worksheet>';
+    var styles='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Meiryo UI"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Meiryo UI"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1F3864"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FFBFBFBF"/></left><right style="thin"><color rgb="FFBFBFBF"/></right><top style="thin"><color rgb="FFBFBFBF"/></top><bottom style="thin"><color rgb="FFBFBFBF"/></bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf><xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="top"/></xf></cellXfs></styleSheet>';
+    var files=[
+      {name:'[Content_Types].xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'},
+      {name:'_rels/.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'},
+      {name:'xl/workbook.xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="全学科一覧" sheetId="1" r:id="rId1"/></sheets><definedNames><definedName name="_xlnm._FilterDatabase" localSheetId="0" hidden="1">全学科一覧!$A$1:$I$'+(out.length+1)+'</definedName></definedNames></workbook>'},
+      {name:'xl/_rels/workbook.xml.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'},
+      {name:'xl/styles.xml',data:styles},
+      {name:'xl/worksheets/sheet1.xml',data:sheet}
+    ];
+    var blob=zip(files),dt=new Date(),p=function(n){return ('0'+n).slice(-2);};
+    var fn='学科別生徒名簿_'+(f1||'進学・就職すべて')+'_'+(f2t?'合否'+f2t:'合否すべて')+'_'+dt.getFullYear()+p(dt.getMonth()+1)+p(dt.getDate())+'.xlsx';
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;
+    document.body.appendChild(a);a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},1000);
+  });
+})();
 })();
 (function(){
   var r=document.getElementById('roster'),b=document.getElementById('rsToggle'),body=document.getElementById('rsBody');
