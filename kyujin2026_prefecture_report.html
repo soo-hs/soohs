@@ -696,6 +696,21 @@
   @media (max-width:640px){ .kpi-strip{grid-template-columns:repeat(2,1fr);} .kpi.kpi-dual{flex-wrap:wrap; gap:4px 10px;} }
   body.print-mode .kpi-strip{grid-template-columns:1.25fr 1.25fr repeat(4,minmax(0,1fr)) !important;}
   body.print-mode .kpi.kpi-dual .s-value{font-size:14px;}
+
+
+  /* ---------- グラフのダブルクリック拡大表示 ---------- */
+  canvas{-webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent;}
+  #zoomModal{position:fixed; inset:0; z-index:1000; background:rgba(30,42,68,.62); display:flex; align-items:center; justify-content:center; padding:12px;}
+  .zm-panel{position:relative; background:var(--card); border:1.5px solid var(--ink); max-width:100%; max-height:calc(100vh - 24px); display:flex; flex-direction:column; padding:14px 18px 18px; box-shadow:0 12px 40px rgba(0,0,0,.35);}
+  .zm-panel::before{content:""; position:absolute; top:0; left:0; width:34px; height:3px; background:var(--seal);}
+  .zm-head{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px;}
+  .zm-title{font-weight:700; font-size:16px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+  .zm-title .zm-tag{font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:500; color:var(--ink-soft); background:var(--paper-deep); padding:3px 8px; border:1px solid var(--line);}
+  .zm-close{flex:0 0 auto; border:1px solid var(--line-strong); background:var(--paper-deep); color:var(--ink); font-size:22px; line-height:1; width:36px; height:36px; cursor:pointer;}
+  .zm-close:hover{background:var(--seal); color:#fff; border-color:var(--seal);}
+  .zm-body{overflow:auto; flex:1 1 auto; min-height:0;}
+  .zm-box{position:relative; width:100%;}
+  @media print{ #zoomModal{display:none !important;} }
 </style>
 </head>
 <body>
@@ -748,11 +763,11 @@
       </div>
       <div class="pc-ef">
         <div class="card pc-e">
-          <h3>雇用形態<span class="tag">全国 n=3,103</span></h3>
+          <h3>雇用形態<span class="tag">内:鹿児島 / 外:県外</span></h3>
           <div class="chart-box h260"><canvas id="chartEmploymentNational"></canvas></div>
         </div>
         <div class="card pc-f">
-          <h3>指定校求人<span class="tag">ネット公開「不可」</span></h3>
+          <h3>指定校求人<span class="tag">内:鹿児島 / 外:県外</span></h3>
           <div class="chart-box h260"><canvas id="chartDesignatedNational"></canvas></div>
         </div>
       </div>
@@ -921,9 +936,9 @@ const rankBadgePlugin = {
     const yScale = chart.scales.y;
     ctx.save();
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.font = "700 10px 'JetBrains Mono', monospace";
+    const K = chart.$zoomK||1; ctx.font = `700 ${10*K}px 'JetBrains Mono', monospace`;
     bars.forEach((bar, idx)=>{
-      const x = chartArea.right + 16, y = yScale.getPixelForValue(idx), r = 10;
+      const x = chartArea.right + 16*K, y = yScale.getPixelForValue(idx), r = 10*K;
       ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI*2);
       if(idx < 3){ ctx.fillStyle = COLORS.seal; ctx.fill(); ctx.fillStyle = '#fff'; }
       else { ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = 1; ctx.strokeStyle = COLORS.line; ctx.stroke(); ctx.fillStyle = COLORS.inkSoft; }
@@ -944,7 +959,7 @@ const tjRows = ()=> topJobsInd ? NAT.top_inds : NAT.top_jobs;
 const topJobHintPlugin = {
   id:'topJobHint',
   afterDatasetsDraw(chart){
-    if(window.__printing) return;
+    if(window.__printing || chart.$zoomK) return;
     const ctx = chart.ctx, {chartArea} = chart, fam = Chart.defaults.font.family;
     ctx.save();
     ctx.textBaseline = 'middle'; ctx.textAlign = 'right'; ctx.fillStyle = '#8A93A6'; ctx.font = `11px ${fam}`;
@@ -956,7 +971,7 @@ const topJobLabelPlugin = {
   id:'topJobLabels',
   afterDraw(chart){
     const scale = chart.scales.y, ctx = chart.ctx;
-    const fs = tjFs(chart), lh = window.__printing ? 11.5 : fs*1.3, lim = topJobLimits(chart.width);
+    const K = chart.$zoomK||1, fs = tjFs(chart)*K, lh = window.__printing ? 11.5 : fs*1.3, lim = topJobLimits(chart.width);
     const fam = Chart.defaults.font.family;
     ctx.save();
     ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
@@ -1014,7 +1029,7 @@ const topJobsChart = new Chart(document.getElementById('chartTopJobsNational'), 
     scales:{
       x:{position:'top', grid:{color:COLORS.line}},
       y:{grid:{display:false, drawTicks:false},
-        afterFit:(scale)=>{ const ch = scale.chart, lim = topJobLimits(ch.width), fs = tjFs(ch), ctx = ch.ctx, fam = Chart.defaults.font.family;
+        afterFit:(scale)=>{ const ch = scale.chart, lim = topJobLimits(ch.width), fs = tjFs(ch)*(ch.$zoomK||1), ctx = ch.ctx, fam = Chart.defaults.font.family;
           // ラベル列の幅は、実際に描画する文字の最大幅に合わせ、棒グラフ側の領域を最大限確保する
           let maxW = 0; ctx.save();
           tjRows().forEach(t=>{
@@ -1071,33 +1086,33 @@ const medianMarkerPlugin = {
   afterDatasetsDraw(chart){
     const m = chart.$median; if(!m) return;
     const pt = {x: chart.scales.x.getPixelForValue(m.idx), y: chart.scales.y.getPixelForValue(m.val)};
-    const {ctx, chartArea} = chart, small = chart.width < 420, fs = small ? 9.5 : 11, fam = Chart.defaults.font.family;
+    const K = chart.$zoomK||1, {ctx, chartArea} = chart, small = chart.width < 420, fs = (small ? 9.5 : 11)*K, fam = Chart.defaults.font.family;
     ctx.save();
     // 点から横軸への補助線
     ctx.setLineDash([4,3]); ctx.strokeStyle = COLORS.ink; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(pt.x, pt.y); ctx.lineTo(pt.x, chartArea.bottom); ctx.stroke(); ctx.setLineDash([]);
     // 強調ポイント
-    ctx.beginPath(); ctx.arc(pt.x, pt.y, 8, 0, Math.PI*2); ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = COLORS.ink; ctx.stroke();
-    ctx.beginPath(); ctx.arc(pt.x, pt.y, 4.5, 0, Math.PI*2); ctx.fillStyle = COLORS.gold; ctx.fill();
+    ctx.beginPath(); ctx.arc(pt.x, pt.y, 8*K, 0, Math.PI*2); ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = COLORS.ink; ctx.stroke();
+    ctx.beginPath(); ctx.arc(pt.x, pt.y, 4.5*K, 0, Math.PI*2); ctx.fillStyle = COLORS.gold; ctx.fill();
     // 吹き出し(2行)
     const l1 = `中央値 ${fmtInt(m.med)}円`, l2 = `安い方から${fmtRank(m.rank)}番目 / ${fmtInt(m.n)}件`;
     ctx.font = `700 ${fs}px ${fam}`; const w1 = ctx.measureText(l1).width;
     ctx.font = `${fs-0.5}px ${fam}`; const w2 = ctx.measureText(l2).width;
-    const bw = Math.max(w1,w2)+16, bh = fs*2+14;
+    const bw = Math.max(w1,w2)+16*K, bh = fs*2+14*K;
     let bx = pt.x - bw/2; bx = Math.max(2, Math.min(chart.width - bw - 2, bx));
-    const by = Math.max(2, pt.y - 16 - bh);
+    const by = Math.max(2, pt.y - 16*K - bh);
     ctx.fillStyle = '#fff'; ctx.strokeStyle = COLORS.ink; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.roundRect ? ctx.roundRect(bx, by, bw, bh, 4) : ctx.rect(bx, by, bw, bh); ctx.fill(); ctx.stroke();
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillStyle = COLORS.seal; ctx.font = `700 ${fs}px ${fam}`; ctx.fillText(l1, bx+bw/2, by+8+fs/2);
-    ctx.fillStyle = COLORS.inkSoft; ctx.font = `${fs-0.5}px ${fam}`; ctx.fillText(l2, bx+bw/2, by+bh-8-fs/2+1);
+    ctx.fillStyle = COLORS.seal; ctx.font = `700 ${fs}px ${fam}`; ctx.fillText(l1, bx+bw/2, by+8*K+fs/2);
+    ctx.fillStyle = COLORS.inkSoft; ctx.font = `${fs-0.5}px ${fam}`; ctx.fillText(l2, bx+bw/2, by+bh-8*K-fs/2+1);
     ctx.restore();
   }
 };
 Chart.register(medianMarkerPlugin);
 function applyMedianMarker(chart, counts, med){
   const m = medianInfo(counts, med); chart.$median = m; if(!m){ chart.update(); return; }
-  chart.options.layout = Object.assign({}, chart.options.layout, {padding:{top:46}});
+  chart.options.layout = Object.assign({}, chart.options.layout, {padding:{top:46*(chart.$zoomK||1)}});
   chart.options.scales.y.suggestedMax = Math.ceil(Math.max(...counts)*1.15); // 曲線の頂点が上端で切れないよう余白を確保
   const tcb = chart.options.plugins.tooltip.callbacks;
   tcb.afterLabel = (c)=>{
@@ -1160,7 +1175,7 @@ new Chart(document.getElementById('chartHolidayNational'), {
   plugins:[{id:'holidayMedian', afterDatasetsDraw(chart){
     const i = HOLIDAY_ORDER.findIndex(k=>holidayHasMedian(k)); if(i<0) return;
     const bar = chart.getDatasetMeta(0).data[i], {ctx} = chart; ctx.save();
-    ctx.font = "700 11px 'Zen Kaku Gothic New', sans-serif"; ctx.fillStyle = COLORS.seal; ctx.textAlign='center'; ctx.textBaseline='bottom';
+    ctx.font = `700 ${11*(chart.$zoomK||1)}px 'Zen Kaku Gothic New', sans-serif`; ctx.fillStyle = COLORS.seal; ctx.textAlign='center'; ctx.textBaseline='bottom';
     ctx.fillText(`★中央値 ${fmtMed(medHoliday)}日`, bar.x, bar.y-4); ctx.restore();
   }}],
   options:{
@@ -1205,7 +1220,7 @@ new Chart(document.getElementById('chartWorkSystemNational'), {
     id:'workSysValues',
     afterDatasetsDraw(chart){
       const {ctx} = chart; ctx.save();
-      ctx.font = "600 10.5px 'JetBrains Mono', monospace"; ctx.fillStyle = COLORS.inkSoft;
+      ctx.font = `600 ${10.5*(chart.$zoomK||1)}px 'JetBrains Mono', monospace`; ctx.fillStyle = COLORS.inkSoft;
       ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
       chart.getDatasetMeta(0).data.forEach((bar,i)=>{
         const v = chart.data.datasets[0].data[i];
@@ -1216,67 +1231,55 @@ new Chart(document.getElementById('chartWorkSystemNational'), {
   }]
 });
 
-// 雇用形態(円グラフ): 凡例に件数と割合を表示
-const EMP = NAT.employment_dist, EMP_KEYS = Object.keys(EMP);
-const EMP_LEG = {'無期雇用派遣労働者':'無期雇用派遣','正社員以外(契約・有期雇用等)':'正社員以外'};
-const EMP_TOTAL = EMP_KEYS.reduce((a,k)=>a+EMP[k],0);
-new Chart(document.getElementById('chartEmploymentNational'), {
-  type:'pie',
-  data:{
-    labels: EMP_KEYS.map(k=>`${EMP_LEG[k]||k} ${fmtInt(EMP[k])}件(${(EMP[k]/EMP_TOTAL*100).toFixed(1)}%)`),
-    datasets:[{
-      data: EMP_KEYS.map(k=>EMP[k]),
-      backgroundColor:[COLORS.blue, COLORS.gold, COLORS.seal],
-      borderColor:'#fff', borderWidth:2
+// 雇用形態 / 指定校求人(二重ドーナツ): 内側=鹿児島県内、外側=鹿児島県以外の全国(CSV「就業場所住所(市区町村)」で判定)
+function dualDonut(canvasId, keys, shortNames, colors, kago, other, centerFn){
+  const kT = keys.reduce((a,k)=>a+(kago[k]||0),0), oT = keys.reduce((a,k)=>a+(other[k]||0),0);
+  const pc = (v,t)=> t ? (v/t*100).toFixed(1) : '0.0';
+  new Chart(document.getElementById(canvasId), {
+    type:'doughnut',
+    data:{
+      labels: keys.map((k,i)=>shortNames[i]),
+      datasets:[
+        {label:'鹿児島県以外', data:keys.map(k=>other[k]||0), backgroundColor:colors, borderColor:'#fff', borderWidth:2},
+        {label:'鹿児島県内',   data:keys.map(k=>kago[k]||0),  backgroundColor:colors, borderColor:'#fff', borderWidth:2}
+      ]
+    },
+    options:{
+      responsive:true, maintainAspectRatio:false, cutout:'28%', layout:{padding:2},
+      plugins:{
+        legend:{position:'bottom', labels:{boxWidth:9, boxHeight:9, padding:5, font:{size:9.5},
+          generateLabels:()=>keys.map((k,i)=>({
+            text:`${shortNames[i]} 内${pc(kago[k]||0,kT)}%/外${pc(other[k]||0,oT)}%`,
+            fillStyle:colors[i], strokeStyle:colors[i], lineWidth:0, index:i}))}},
+        tooltip:{callbacks:{
+          title:(items)=>keys[items[0].dataIndex],
+          label:(c)=>{ const t = c.datasetIndex===0 ? oT : kT;
+            return `${c.dataset.label}: ${fmtInt(c.raw)}件 (${pc(c.raw,t)}%)`; }
+        }}
+      }
+    },
+    plugins:[{
+      id:canvasId+'Lbl',
+      afterDatasetsDraw(chart){
+        const {ctx} = chart; ctx.save(); ctx.textAlign='center'; ctx.textBaseline='middle';
+        ctx.fillStyle='#fff'; ctx.font=`700 ${8.5*(chart.$zoomK||1)}px 'JetBrains Mono', monospace`;
+        [[0,oT],[1,kT]].forEach(([di,tot])=>{
+          chart.getDatasetMeta(di).data.forEach((arc,i)=>{
+            const v = chart.data.datasets[di].data[i]; if(!tot || v/tot < 0.15) return;
+            const p = arc.tooltipPosition(); ctx.fillText(pc(v,tot)+'%', p.x, p.y);
+          });
+        });
+        ctx.restore();
+      }
     }]
-  },
-  options:{
-    responsive:true, maintainAspectRatio:false,
-    plugins:{
-      legend:{position:'bottom', labels:{boxWidth:10, padding:8, font:{size:10.5}}},
-      tooltip:{callbacks:{
-        title:(items)=>EMP_KEYS[items[0].dataIndex],
-        label:(c)=>`${fmtInt(c.raw)}件 (${(c.raw/EMP_TOTAL*100).toFixed(1)}%)`}}
-    }
-  }
-});
-
-// 指定校求人(ドーナツ): インターネットへの公開「不可」＝指定校求人。中央に指定校の割合を表示
-const PUB = NAT.public_dist, PUB_KEYS = Object.keys(PUB);
-const PUB_DESIGNATED = PUB[PUB_KEYS[1]] || 0, PUB_TOTAL = PUB_KEYS.reduce((a,k)=>a+PUB[k],0);
-new Chart(document.getElementById('chartDesignatedNational'), {
-  type:'doughnut',
-  data:{
-    labels: PUB_KEYS.map(k=>`${k.replace(/\(.*\)/,'')} ${fmtInt(PUB[k])}件`),
-    datasets:[{
-      data: PUB_KEYS.map(k=>PUB[k]),
-      backgroundColor:[COLORS.blue, COLORS.seal],
-      borderColor:'#fff', borderWidth:2
-    }]
-  },
-  options:{
-    responsive:true, maintainAspectRatio:false,
-    cutout:'62%',
-    plugins:{
-      legend:{position:'bottom', labels:{boxWidth:10, padding:8, font:{size:10.5}}},
-      tooltip:{callbacks:{label:(c)=>`${fmtInt(c.raw)}件 (${(c.raw/PUB_TOTAL*100).toFixed(1)}%)`}}
-    }
-  },
-  plugins:[{
-    id:'designatedCenter',
-    afterDraw(chart){
-      const a = chart.chartArea, ctx = chart.ctx;
-      const cx = (a.left+a.right)/2, cy = (a.top+a.bottom)/2, r = Math.min(a.right-a.left, a.bottom-a.top)/2;
-      ctx.save(); ctx.textAlign='center'; ctx.textBaseline='middle';
-      const big = Math.max(11, Math.min(22, r*0.34));
-      ctx.fillStyle = COLORS.seal; ctx.font = `700 ${big}px 'JetBrains Mono', monospace`;
-      ctx.fillText(`${(PUB_DESIGNATED/PUB_TOTAL*100).toFixed(1)}%`, cx, cy - big*0.35);
-      ctx.fillStyle = COLORS.inkSoft; ctx.font = `600 ${Math.max(8.5, big*0.46)}px 'Zen Kaku Gothic New', sans-serif`;
-      ctx.fillText('指定校求人', cx, cy + big*0.62);
-      ctx.restore();
-    }
-  }]
-});
+  });
+}
+const KAGO_PUB = {kago:{'公開求人(ネット公開 可)':679,'指定校求人(ネット公開 不可)':14}, other:{'公開求人(ネット公開 可)':2327,'指定校求人(ネット公開 不可)':83}};
+const KAGO_EMP = {kago:{'正社員':693}, other:{'正社員':2391,'無期雇用派遣労働者':12,'正社員以外(契約・有期雇用等)':7}};
+dualDonut('chartEmploymentNational', ['正社員','無期雇用派遣労働者','正社員以外(契約・有期雇用等)'],
+  ['正社員','無期雇用派遣','正社員以外'], [COLORS.blue, COLORS.gold, COLORS.seal], KAGO_EMP.kago, KAGO_EMP.other);
+dualDonut('chartDesignatedNational', ['公開求人(ネット公開 可)','指定校求人(ネット公開 不可)'],
+  ['公開求人','指定校求人'], [COLORS.blue, COLORS.seal], KAGO_PUB.kago, KAGO_PUB.other);
 
 // ---------- 小型カード: あり・なし(%) 表 / 一次・二次 円グラフ ----------
 const YN_ROWS = NAT.mini.map(m=>({title:m.title, pos:m.cats[0], neg:m.cats[1]}));
@@ -1296,7 +1299,7 @@ const piePctPlugin = {
   id:'piePct',
   afterDatasetsDraw(chart){
     const {ctx} = chart, dual = chart.data.datasets.length > 1;
-    ctx.save(); ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillStyle='#fff'; ctx.font=`700 ${dual?8.5:11}px 'JetBrains Mono', monospace`;
+    ctx.save(); ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillStyle='#fff'; ctx.font=`700 ${(dual?8.5:11)*(chart.$zoomK||1)}px 'JetBrains Mono', monospace`;
     chart.data.datasets.forEach((ds,di)=>{
       const tot = ds.data.reduce((a,b)=>a+b,0); if(!tot) return;
       chart.getDatasetMeta(di).data.forEach((arc,i)=>{
@@ -1403,7 +1406,7 @@ let prefBarDouble = false;
 const prefBarLegendPlugin = {
   id:'prefBarLegend',
   afterDraw(chart){
-    if(window.__printing) return;
+    if(window.__printing || chart.$zoomK) return;
     const {ctx, chartArea} = chart;
     ctx.save();
     ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
@@ -1575,7 +1578,7 @@ function renderPref(prefName){
     plugins:[{id:'holidayMedianPref', afterDatasetsDraw(chart){
       const i = HOLIDAY_ORDER.findIndex(k=>holidayHasMedian(k,pMed)); if(i<0) return;
       const bar = chart.getDatasetMeta(0).data[i], {ctx} = chart; ctx.save();
-      ctx.font = "700 11px 'Zen Kaku Gothic New', sans-serif"; ctx.fillStyle = COLORS.seal; ctx.textBaseline='bottom';
+      ctx.font = `700 ${11*(chart.$zoomK||1)}px 'Zen Kaku Gothic New', sans-serif`; ctx.fillStyle = COLORS.seal; ctx.textBaseline='bottom';
       const txt = `★中央値 ${fmtMed(pMed)}日`, tw = ctx.measureText(txt).width;
       let x = bar.x; ctx.textAlign='center';
       if(x - tw/2 < 2){ x = 2; ctx.textAlign='left'; } else if(x + tw/2 > chart.width-2){ x = chart.width-2; ctx.textAlign='right'; }
@@ -1625,6 +1628,111 @@ document.getElementById('insightList').insertAdjacentHTML('beforeend',
   <a href=\"https://www.mext.go.jp/b_menu/toukei/chousa01/kousotsu/kekka/k_detail/mext_00042.html\" target=\"_blank\" rel=\"noopener\">同「令和8年3月高等学校卒業予定者の就職内定状況(令和7年12月末現在)」</a> /
   <a href=\"https://www.pref.kagoshima.jp/ac09/tokei/bunya/kyoiku/toukeihutaigai/documents/103368_20230119101224-1.pdf\" target=\"_blank\" rel=\"noopener\">鹿児島県「卒業後の状況調査」(令和4年3月卒)</a> /
   <a href=\"https://www.pref.kagoshima.jp/ac09/tokei/bunya/kyoiku/toukeihutaigai/documents/97597_20220314094615-1.pdf\" target=\"_blank\" rel=\"noopener\">同(令和3年3月卒)</a></p></div></li>`);
+
+
+// ---------- グラフをダブルクリック(ダブルタップ)で拡大表示 ----------
+(function(){
+  let modal = null, zoomChart = null, lastOpen = 0, prevOverflow = '';
+  const isPlain = (o)=>{ if(o===null || typeof o!=='object') return false; const q = Object.getPrototypeOf(o); return q===Object.prototype || q===null; };
+  function scaleFont(v,k){
+    if(typeof v==='function') return function(...a){ return scaleFont(v.apply(this,a),k); };
+    if(isPlain(v)){ const r = Object.assign({}, v); r.size = (v.size||12)*k; return r; }
+    return v;
+  }
+  function cloneOpts(o,k){
+    if(Array.isArray(o)) return o.map(x=>cloneOpts(x,k));
+    if(!isPlain(o)) return o;
+    const r = {};
+    for(const key of Object.keys(o)){
+      const v = o[key];
+      if(key==='font') r[key] = scaleFont(v,k);
+      else if(['boxWidth','boxHeight','padding','tickLength','caretSize'].includes(key) && typeof v==='number') r[key] = v*k;
+      else if(key==='padding' && isPlain(v)){ r[key] = {}; for(const q of Object.keys(v)) r[key][q] = typeof v[q]==='number' ? v[q]*k : v[q]; }
+      else r[key] = cloneOpts(v,k);
+    }
+    return r;
+  }
+  function cloneData(o){
+    if(Array.isArray(o)) return o.map(cloneData);
+    if(isPlain(o)){ const r = {}; for(const key of Object.keys(o)) r[key] = cloneData(o[key]); return r; }
+    return o;
+  }
+  function closeZoom(){
+    if(!modal) return;
+    if(zoomChart){ zoomChart.destroy(); zoomChart = null; }
+    modal.remove(); modal = null;
+    document.body.style.overflow = prevOverflow;
+  }
+  function openZoom(ch){
+    if(window.__printing || modal || !ch || !ch.canvas) return;
+    lastOpen = Date.now();
+    // タイトル
+    let title = 'グラフ', tag = '';
+    const card = ch.canvas.closest('.card');
+    if(card){
+      const h = card.querySelector('h3');
+      if(h){ const c = h.cloneNode(true); const t = c.querySelector('.tag, .mini-sub'); if(t) tag = t.textContent.trim();
+        c.querySelectorAll('.tag, .mini-sub').forEach(e=>e.remove()); title = c.textContent.trim() || title; }
+    }
+    const sl = ch.canvas.closest('.salary-line');
+    if(sl && sl.previousElementSibling && sl.previousElementSibling.firstChild) title = sl.previousElementSibling.firstChild.textContent.trim();
+    if(ch.canvas.closest('#explorer')) title = `${select.value} — ${title}`;
+    // サイズ
+    const tall = ch.canvas.parentElement.classList.contains('chart-scroll-inner');
+    const vw = window.innerWidth, vh = window.innerHeight, mob = vw < 700;
+    const maxW = Math.min(vw*(mob?0.96:0.94), 1100), maxH = vh*(mob?0.74:0.78);
+    const ratio = ch.width/Math.max(ch.height,1);
+    let w, h;
+    if(tall){ w = maxW; }
+    else { w = Math.min(maxW, Math.max(maxH*ratio, Math.min(maxW, 420))); h = Math.min(maxH, w/ratio); w = Math.min(maxW, Math.max(h*ratio, Math.min(maxW,420))); h = w/ratio > maxH ? maxH : w/ratio; }
+    const k = Math.max(1.15, Math.min(1.8, w/ch.width*0.8));
+    const boxH = tall ? Math.round(ch.canvas.parentElement.clientHeight*k) : Math.round(h);
+    // DOM
+    modal = document.createElement('div'); modal.id = 'zoomModal';
+    modal.innerHTML = '<div class="zm-panel"><div class="zm-head"><div class="zm-title"><span class="zm-t"></span><span class="zm-tag"></span></div><button class="zm-close" type="button" aria-label="閉じる">×</button></div><div class="zm-body"><div class="zm-box"><canvas></canvas></div></div></div>';
+    modal.querySelector('.zm-t').textContent = title;
+    const tg = modal.querySelector('.zm-tag'); if(tag) tg.textContent = tag; else tg.remove();
+    modal.querySelector('.zm-panel').style.width = (Math.round(w)+36)+'px';
+    modal.querySelector('.zm-box').style.height = boxH+'px';
+    modal.querySelector('.zm-close').addEventListener('click', closeZoom);
+    modal.addEventListener('click', (e)=>{ if(e.target===modal) closeZoom(); });
+    prevOverflow = document.body.style.overflow; document.body.style.overflow = 'hidden';
+    document.body.appendChild(modal);
+    // チャート設定を複製(関数・プラグインは共有。文字サイズ・余白をk倍)
+    const cfg = {type: ch.config.type, data: cloneData(ch.data), options: cloneOpts(ch.config._config.options, k)};
+    const opts = cfg.options;
+    opts.font = Object.assign({}, opts.font, {size: 12*k});
+    delete opts.onClick; delete opts.onHover;
+    opts.responsive = true; opts.maintainAspectRatio = false;
+    cfg.data.datasets.forEach((d,i)=>{
+      ['barThickness','maxBarThickness'].forEach(q=>{ if(typeof d[q]==='number') d[q] *= k; });
+      if(cfg.type==='line') ['borderWidth','pointRadius','pointHoverRadius'].forEach(q=>{ if(typeof d[q]==='number') d[q] *= Math.min(k,1.5); });
+      d.hidden = !ch.isDatasetVisible(i);
+    });
+    if(cfg.type==='bar' && cfg.data.datasets.length>1 && ch.isDatasetVisible(1)){
+      opts.plugins = opts.plugins || {};
+      opts.plugins.legend = Object.assign({}, opts.plugins.legend, {display:true, position:'top'});
+    }
+    cfg.plugins = (ch.config.plugins||[]).concat([{id:'zoomInit', beforeInit(c){ c.$zoomK = k; c.$median = ch.$median; c._hiddenIndices = Object.assign({}, ch._hiddenIndices); }}]);
+    zoomChart = new Chart(modal.querySelector('canvas'), cfg);
+    if(ch.$median) applyMedianMarker(zoomChart, ch.data.datasets[0].data, ch.$median.med);
+  }
+  document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeZoom(); });
+  document.addEventListener('dblclick', (e)=>{
+    const cv = e.target && e.target.closest ? e.target.closest('canvas') : null;
+    if(!cv || (modal && modal.contains(cv)) || Date.now()-lastOpen < 500) return;
+    const ch = Chart.getChart(cv); if(ch) openZoom(ch);
+  });
+  // スマホ: ダブルタップ
+  let tapCv = null, tapT = 0;
+  document.addEventListener('touchend', (e)=>{
+    const cv = e.target && e.target.closest ? e.target.closest('canvas') : null;
+    if(!cv || (modal && modal.contains(cv))) return;
+    const now = Date.now();
+    if(cv===tapCv && now-tapT < 350 && now-lastOpen > 500){ tapCv = null; const ch = Chart.getChart(cv); if(ch) openZoom(ch); }
+    else { tapCv = cv; tapT = now; }
+  }, {passive:true});
+})();
 
 // ---------- A4縦 印刷(「求人統計」ハンコのクリック) ----------
 window.__printing = false;
