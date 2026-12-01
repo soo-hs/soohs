@@ -767,7 +767,7 @@
           <div class="chart-box h260"><canvas id="chartEmploymentNational"></canvas></div>
         </div>
         <div class="card pc-f">
-          <h3>指定校求人<span class="tag">内:鹿児島 / 外:県外</span></h3>
+          <h3>指定校<span class="tag">内:鹿児島 / 外:県外</span></h3>
           <div class="chart-box h260"><canvas id="chartDesignatedNational"></canvas></div>
         </div>
       </div>
@@ -1240,7 +1240,7 @@ function dualDonut(canvasId, keys, shortNames, colors, kago, other, centerFn){
     data:{
       labels: keys.map((k,i)=>shortNames[i]),
       datasets:[
-        {label:'鹿児島県以外', data:keys.map(k=>other[k]||0), backgroundColor:colors, borderColor:'#fff', borderWidth:2},
+        {label:'鹿児島県以外', data:keys.map(k=>other[k]||0), backgroundColor:colors.map((c,i)=> i===0 ? '#6E9DC4' : c), borderColor:'#fff', borderWidth:2}, /* 外側の先頭(正社員/公開求人)のみ少し薄く */
         {label:'鹿児島県内',   data:keys.map(k=>kago[k]||0),  backgroundColor:colors, borderColor:'#fff', borderWidth:2}
       ]
     },
@@ -1279,7 +1279,7 @@ const KAGO_EMP = {kago:{'正社員':693}, other:{'正社員':2391,'無期雇用�
 dualDonut('chartEmploymentNational', ['正社員','無期雇用派遣労働者','正社員以外(契約・有期雇用等)'],
   ['正社員','無期雇用派遣','正社員以外'], [COLORS.blue, COLORS.gold, COLORS.seal], KAGO_EMP.kago, KAGO_EMP.other);
 dualDonut('chartDesignatedNational', ['公開求人(ネット公開 可)','指定校求人(ネット公開 不可)'],
-  ['公開求人','指定校求人'], [COLORS.blue, COLORS.seal], KAGO_PUB.kago, KAGO_PUB.other);
+  ['公開求人','指定校'], [COLORS.blue, COLORS.seal], KAGO_PUB.kago, KAGO_PUB.other);
 
 // ---------- 小型カード: あり・なし(%) 表 / 一次・二次 円グラフ ----------
 const YN_ROWS = NAT.mini.map(m=>({title:m.title, pos:m.cats[0], neg:m.cats[1]}));
