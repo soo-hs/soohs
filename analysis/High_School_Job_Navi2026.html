@@ -654,7 +654,7 @@ $('list').addEventListener('dblclick',e=>{
   const s=window.getSelection&&window.getSelection();if(s)s.removeAllRanges();
   coOpen(el.dataset.co);
 });
-$('listview').onclick=()=>{state.list=!state.list;$('listview').setAttribute('aria-pressed',state.list);$('listview').textContent=state.list?'🗂 カード':'📋 一\u00a0\u00a0覧';render()};
+$('listview').onclick=()=>{state.list=!state.list;$('listview').setAttribute('aria-pressed',state.list);$('listview').textContent=state.list?'🗂 カ-ド':'📋 一\u00a0\u00a0覧';render()};
 function csvSave(){
   const arr=getList(),t=TABS[state.tab];
   const H=['順位','総合点','会社名','職種','都道府県','就業場所住所','アクセス','基本給(円)','月給・手当込(円)','賞与','年間休日','残業(月平均時間)','転勤','マイカー通勤','休日','勤務時間','募集人数','二次募集','労働条件・報酬(50)','勤務地・生活環境(20)','仕事内容・適性(6)','育成・職場環境(14)','企業の健全性(10)','評価の理由','確認したい点','求人番号','受付安定所','ホームページ'];
