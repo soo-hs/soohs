@@ -24,9 +24,9 @@ header p{margin:0.125rem auto 0;max-width:min(100%,60rem);font-size:clamp(.72rem
 .how p.nt{margin:0}
 .how p.nt:first-of-type,.how .grid+p.nt{margin-top:.25rem}
 .how p.nt:last-child{margin-bottom:.5rem}
-.tabs{position:sticky;top:0;z-index:20;background:var(--bg);padding:0.5rem 0;display:flex;gap:0.5rem;overflow-x:auto;scrollbar-width:thin}
-.tab{flex:0 0 auto;border:0.125rem solid var(--line);background:#fff;color:var(--ink);border-radius:62.44rem;padding:0.5625rem 1.125rem;font-size:0.9375rem;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:var(--shadow)}
-.tab small{display:block;font-weight:600;font-size:0.7188rem;color:var(--sub);line-height:1.2}
+.tabs{overflow-x:auto;scrollbar-width:thin}
+.tab{flex:0 0 auto;border:0.125rem solid var(--line);background:#fff;color:var(--ink);border-radius:62.44rem;font-size:0.9375rem;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:var(--shadow)}
+.tab small{display:block;font-weight:600;font-size:0.7188rem;color:var(--sub)}
 .tab[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff}
 .tab[aria-selected=true] small{color:#e4f0ff}
 .panel{background:var(--card);border-radius:1.125rem;padding:0.5rem 0.75rem;box-shadow:var(--shadow);margin:0.25rem 0 0.5rem}
@@ -37,12 +37,12 @@ select{max-width:100%;min-width:0}
 input[type=search],select{font:inherit;font-size:0.875rem;line-height:1.3;padding:0.25rem 0.625rem;border:0.125rem solid var(--line);border-radius:0.5rem;background:#fff;color:var(--ink)}
 input[type=search]{flex:1 1 16.25rem;min-width:0}
 input:focus,select:focus{outline:0.1875rem solid #b9dbff;border-color:var(--blue)}
-label.lb{font-size:0.8125rem;color:var(--sub);font-weight:700}
+.lb{font-size:0.8125rem;color:var(--sub);font-weight:700}
 .chips{display:flex;flex-wrap:wrap;gap:0.3125rem}
 .chip{border:0.125rem solid var(--line);background:#fff;border-radius:62.44rem;padding:0.0625rem 0.625rem;font:inherit;font-size:0.8125rem;line-height:1.4;font-weight:700;cursor:pointer;color:var(--ink)}
 .chip[aria-pressed=true]{background:var(--orange);border-color:var(--orange);color:#fff}
 .ys{color:#f5c400;text-shadow:0 0 1px #c99a00}
-.chip[data-k=__fav][aria-pressed=true]{background:#fff6c9;border-color:#f5c400;color:var(--ink)}
+
 .reset{background:none;border:none;color:var(--blue);font:inherit;font-weight:700;cursor:pointer;text-decoration:underline}
 .info{font-size:0.8125rem;color:var(--sub);margin:0.25rem 0.125rem}
 .notice{background:var(--orange2);border-left:0.3125rem solid var(--orange);border-radius:0.5rem;padding:0.1875rem 0.625rem;font-size:0.8125rem;line-height:1.35;margin:0.25rem 0}
@@ -86,7 +86,7 @@ label.lb{font-size:0.8125rem;color:var(--sub);font-weight:700}
 .bar .t{display:flex;justify-content:space-between;font-weight:700}
 .bar .tr{height:0.5625rem;border-radius:0.5625rem;background:#eef1f7;overflow:hidden;margin-top:0.125rem}
 .bar .fl{height:100%;border-radius:0.5625rem}
-details.more{margin-top:0.75rem;border-top:1px dashed var(--line);padding-top:0.5rem}
+details.more{border-top:1px dashed var(--line)}
 details.more summary{cursor:pointer;font-weight:800;color:var(--blue);font-size:0.9062rem}
 .kno{margin-left:.75rem;font-weight:700;font-size:.8125rem;color:var(--sub);white-space:nowrap}
 .det{font-size:0.875rem;margin-top:0.5rem;display:grid;gap:0.5rem}
@@ -98,42 +98,39 @@ footer{max-width:87.5rem;margin:0 auto;padding:0 0.875rem 2.5rem;font-size:0.781
 .totop{position:fixed;right:0.875rem;bottom:0.875rem;background:var(--blue);color:#fff;border:none;border-radius:50%;width:2.875rem;height:2.875rem;font-size:1.25rem;cursor:pointer;box-shadow:var(--shadow);z-index:30}
 
 /* ===== 画面サイズ対応 ===== */
-.tabs{flex-wrap:wrap;overflow:visible;justify-content:center}
-.tab{padding:0.5rem 1rem}
+.tabs{flex-wrap:wrap}
+
 @media(min-width:1100px){
  .wrap,footer{max-width:85rem}
- .list{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+ .list{grid-template-columns:repeat(2,minmax(0,1fr))}
  .facts{grid-template-columns:repeat(3,1fr)}
 }
-@media(min-width:1500px){.wrap,footer{max-width:100rem}.list{grid-template-columns:repeat(3,minmax(0,1fr))}.cols{grid-template-columns:1fr}}
+@media(min-width:1500px){.wrap,footer{max-width:100rem}}
 @media(min-width:1100px) and (max-width:1499px){.cols{grid-template-columns:1fr}}
-@media(max-width:900px){.tabs{position:static}}
+
 @media(max-width:600px){
- body{font-size:0.9375rem}
- .wrap{padding:0 0.5rem 3.125rem}
- .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:0.375rem}
- .tab{padding:0.375rem 0.25rem;font-size:0.875rem;border-radius:0.875rem;box-shadow:none}
- .tab small{font-size:0.6562rem}
- .panel{padding:0.5rem 0.625rem}
+
+ .tab{border-radius:0.875rem;box-shadow:none}
+
  .row:not(.chips)>*{flex:1 1 100%}
  #prefbox{display:block!important;flex:1 1 100%}#prefbox select{width:100%}
  .ys{color:#f5c400;text-shadow:0 0 1px #c99a00}
-.chip[data-k=__fav][aria-pressed=true]{background:#fff6c9;border-color:#f5c400;color:var(--ink)}
+
 .reset{flex:0 0 auto!important}
- .card{padding:0.75rem}
+
  .top{flex-wrap:wrap;gap:0.5rem}
  .ttl{flex:1 1 calc(100% - 8.75rem)}
- .ttl h2{font-size:1.062rem}
- .facts{grid-template-columns:repeat(2,1fr);gap:0.375rem}
+
+ .facts{gap:0.375rem}
  .fact b{font-size:0.9375rem}
  .bars{grid-template-columns:1fr}
  .star{right:0.5rem;bottom:0.375rem}
 }
-.btn-csv{background:var(--green);color:#fff;border:none;border-radius:0.5rem;padding:0.3125rem 0.875rem;font:inherit;font-weight:800;font-size:0.875rem;line-height:1.3;cursor:pointer;box-shadow:var(--shadow);margin-left:auto}
+.btn-csv{background:var(--green);color:#fff;border:none;border-radius:0.5rem;font:inherit;font-weight:800;line-height:1.3;cursor:pointer;box-shadow:var(--shadow);margin-left:auto}
 .btn-csv:hover{filter:brightness(1.08)}
-@media(min-width:1180px){.list{grid-template-columns:1fr 1fr;align-items:start}.cols{grid-template-columns:1fr}.tabs{flex-wrap:wrap;overflow:visible}}
+@media(min-width:1180px){.list{grid-template-columns:1fr 1fr}.cols{grid-template-columns:1fr}}
 @media(min-width:761px) and (max-width:1179px){.wrap{padding:0 1.25rem 3.75rem}}
-@media(max-width:600px){body{font-size:0.9375rem}.wrap{padding:0 0.625rem 3.75rem}.card{padding:0.75rem}.ttl h2{font-size:1.062rem}.rank{min-width:2.875rem}.rank b{font-size:1.125rem}.facts{grid-template-columns:repeat(2,1fr)}.btn-csv{width:100%;margin-left:0}.panel{padding:0.5rem 0.625rem}.tab{padding:0.5rem 0.875rem;font-size:0.875rem}.row select,#sort{flex:1 1 100%}}
+@media(max-width:600px){body{font-size:0.9375rem}.wrap{padding:0 0.625rem 3.75rem}.card{padding:0.75rem}.ttl h2{font-size:1.062rem}.rank{min-width:2.875rem}.rank b{font-size:1.125rem}.facts{grid-template-columns:repeat(2,1fr)}.btn-csv{margin-left:0}.panel{padding:0.5rem 0.625rem}.row select,#sort{flex:1 1 100%}}
 @media print{header,.tabs,.panel,.totop,.star{display:none}.card{break-inside:avoid;box-shadow:none;border:1px solid #ccc}details.more{display:block}}
 
 .list{align-items:stretch!important}
@@ -142,13 +139,13 @@ details.more{margin-top:auto;padding-top:.5rem}
 .card .bars{margin-bottom:.8rem}
 .fact{min-height:0}
 @media(min-width:2200px){.list{grid-template-columns:repeat(3,1fr)!important}.wrap,footer{max-width:112rem}}
-@media(max-height:560px){.tabs{position:static}}
+
 /* タブの高さ圧縮 */
-.tabs{padding:0.25rem 0;gap:0.3125rem}
+.tabs{padding:0.25rem 0}
 .tab{padding:0.1875rem 0.75rem;line-height:1.2}
 .tab small{line-height:1.2}
-@media(min-width:901px){.tab small{display:inline;margin-left:0.375rem}}
-@media(max-width:900px){.tabs{gap:0.25rem}.tab{padding:0.1875rem 0.25rem}}
+
+@media(max-width:900px){.tab{padding:0.1875rem 0.25rem}}
 .btn-csv{padding:.25rem .3rem!important;font-size:.8125rem!important;white-space:nowrap}
 @media(max-width:600px){.btn-csv{padding:.25rem .3rem!important;font-size:.75rem!important;width:auto!important}}
 .btns{display:flex;flex-wrap:nowrap;align-items:center;gap:.5rem;margin-left:auto}
@@ -165,9 +162,7 @@ mark.hit{background:none;color:#d1005f;font-weight:900;text-decoration:underline
 /* ===== タブボタンの列数を画面サイズに合わせる（10個: 5列×2行 / 2列×5行） ===== */
 .tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.375rem;overflow:visible;justify-content:stretch}
 .tab{width:100%;min-width:0;text-align:center;box-sizing:border-box}
-@media(min-width:901px) and (max-width:1099px){.tab small{display:block;margin-left:0}}
-@media(max-width:600px) and (min-width:421px){.tabs{grid-template-columns:repeat(5,minmax(0,1fr));gap:.25rem}.tab{padding:.375rem .125rem;font-size:.8125rem}.tab small{font-size:.625rem}}
-@media(max-width:420px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:.375rem}.tab{padding:.375rem .25rem;font-size:.875rem}.tab small{font-size:.6875rem}}
+
 /* ===== 「気になる」ボタンの配色 ===== */
 .chip[data-k=__fav]{background:linear-gradient(135deg,#fff8e1,#ffe9a8);border-color:#e8b40c;color:#7a4a00;font-weight:800;box-shadow:0 .125rem .25rem rgba(232,180,12,.25)}
 .chip[data-k=__fav]:hover{background:linear-gradient(135deg,#fff3c4,#ffdf85)}
@@ -180,10 +175,7 @@ mark.hit{background:none;color:#d1005f;font-weight:900;text-decoration:underline
 @media(hover:hover){[data-tip]:hover::after,[data-tip]:hover::before{opacity:1;visibility:visible;transition-delay:.25s}}
 .btns [data-tip]:last-child::after,.btns [data-tip]:nth-last-of-type(1)::after{left:auto;right:0;transform:none}
 /* ===== 800px以上：「ベスト○件」をボタン名の横に表示し、列数は画面幅に自動対応 ===== */
-@media(min-width:800px){
- .tabs{grid-template-columns:repeat(auto-fit,minmax(11.5rem,1fr))}
- .tab small{display:inline;margin-left:0}
-}
+
 /* ===== 799px以下（スマホ・小型タブレット）：「ベスト○件」ボタンの列数を画面幅に合わせて最適化。ボタン幅は必要最小限に ===== */
 @media(max-width:799px){
  .tabs{width:100%;grid-template-columns:repeat(auto-fit,minmax(4.6rem,1fr));justify-content:center;gap:.3rem}
@@ -194,16 +186,13 @@ mark.hit{background:none;color:#d1005f;font-weight:900;text-decoration:underline
 @media(min-width:360px) and (max-width:719px){
  .tabs{grid-template-columns:repeat(6,minmax(0,6.5rem))}
 }
-@media(min-width:360px) and (max-width:479px){
- .tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
-}
+
 /* 479px以下（最小サイズ）：12個を6列×2行にそろえる */
 @media(max-width:479px){
  .tabs{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:.25rem}
  .tab{padding:.25rem .05rem;font-size:.6875rem;border-radius:.625rem;overflow:hidden}
  .tab small{font-size:.5625rem}
- .tab .t2{min-width:0;padding:0 .25rem;border-radius:.625rem}
- .tab-shibu .t1{font-size:calc(1em - 1pt)}
+
 }
 /* ===== 「ベスト○件」ボタンはスクロールしても常に上部に固定表示 ===== */
 .tabs{position:sticky!important;top:0;z-index:30;background:var(--bg);box-shadow:0 .25rem .375rem -.25rem rgba(70,80,120,.18)}
@@ -221,9 +210,9 @@ mark.hit{background:none;color:#d1005f;font-weight:900;text-decoration:underline
 .chg{border:1px solid var(--blue);background:#fff;color:var(--blue);border-radius:62.44rem;font:inherit;font-size:.75rem;font-weight:800;padding:0 .6rem;margin-left:.375rem;cursor:pointer}
 
 /* ===== 質問で最適求人（job_match 取込） ===== */
-.btn-match{background:var(--orange);color:#fff;border:none;border-radius:.5rem;padding:.3125rem .625rem;font:inherit;font-weight:800;font-size:.875rem;line-height:1.3;cursor:pointer;box-shadow:var(--shadow);white-space:nowrap;flex:0 0 auto}
+.btn-match{background:var(--orange);color:#fff;border:none;border-radius:.5rem;font:inherit;font-weight:800;line-height:1.3;cursor:pointer;box-shadow:var(--shadow);white-space:nowrap;flex:0 0 auto}
 .btn-match:hover{filter:brightness(1.07)}
-@media(max-width:600px){.btns{flex-wrap:wrap!important;justify-content:flex-start!important;gap:.375rem!important}.btn-match{padding:.25rem .5rem;font-size:.75rem}}
+@media(max-width:600px){.btns{flex-wrap:wrap!important;justify-content:flex-start!important;gap:.375rem!important}}
 .jm-ov{position:fixed;inset:0;z-index:100;background:rgba(30,40,60,.55);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:1rem .625rem}
 .jm-md{background:var(--bg);border-radius:1.125rem;width:100%;max-width:30rem;padding:.75rem .875rem 1rem;box-shadow:0 .5rem 2rem rgba(0,0,0,.3);margin:auto}
 .jm-hd{display:flex;align-items:center;justify-content:space-between;gap:.5rem;font-weight:800;margin-bottom:.25rem}
@@ -242,7 +231,6 @@ mark.hit{background:none;color:#d1005f;font-weight:900;text-decoration:underline
 .jm-nav{display:flex;justify-content:space-between;gap:.5rem;margin-top:.8rem}
 .jm-btn{font:inherit;font-size:.95rem;font-weight:800;border:.125rem solid var(--blue);border-radius:62.44rem;padding:.5rem 1.3rem;cursor:pointer;background:var(--blue);color:#fff;box-shadow:var(--shadow)}
 .jm-btn.g{background:#fff;color:var(--blue)}.jm-btn:disabled{opacity:.4;cursor:default}
-.jm-none{padding:1rem;text-align:center}
 /* ===== 質問結果：別画面（全画面）表示 ===== */
 .jm-res{position:fixed;inset:0;z-index:110;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch}
 .jm-rbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:.5rem;background:var(--blue);color:#fff;padding:.4rem .75rem;box-shadow:var(--shadow)}
@@ -275,7 +263,6 @@ mark.hit{background:none;color:#d1005f;font-weight:900;text-decoration:underline
 .jm-ev li{padding-left:1.4rem;position:relative;margin:.15rem 0}
 .jm-ev li:before{content:"💡";position:absolute;left:0}
 
-
 .tab{position:relative}
 .tab .tl{display:inline-block}
 .tab-shibu .t1{font-size:calc(1em - 1pt)}
@@ -307,7 +294,7 @@ table.jt{width:100%;border-collapse:collapse;font-size:.8125rem;min-width:46rem}
 .jt tr.lr{cursor:pointer}.jt tr.lr:hover,.jt tr.lr.open{background:#f3f8ff}
 .jt tr.dr>td{padding:.5rem;background:#fbfdff}
 .jt .star.rs{position:static;font-size:1.25rem}
-.coname{cursor:pointer;user-select:none;-webkit-user-select:none}.coname:hover{color:#e03131 !important;text-decoration:underline dotted}
+
 /* ===== スマホ：絞り込みボタンの幅を狭くし、1行にたくさん並べて見やすく ===== */
 @media(max-width:600px){
  #chips{gap:.25rem}
@@ -391,9 +378,9 @@ table.jt{width:100%;border-collapse:collapse;font-size:.8125rem;min-width:46rem}
   データ：kyujin2026.csv（鹿児島県立曽於高等学校に届いた2026年度求人）。このページを開くたびに最新のCSVを読み込み、受付した求人票を全件（雇用形態を問わず・求人番号ごとに1件）掲載して、点数と順位を再計算します。同じ企業の別職種は別の求人として掲載しています。基本給の順位は、正社員・正社員以外の月給・時給や日給をそれぞれ別の集団として全求人の中で比べています。<br>
   点数・評価理由は求人票の記載からの自動判定（誤差あり）です（全国タブは求人票の全件を点数順に掲載し、200件ずつ表示します）。固定残業・賞与月数・資格支援などの判定は文章の読み取りによるため、必ず原本で確認してください。
 </footer>
-<button class="totop" id="totop" aria-label="ページの先頭へ">▲</button>
+<button type="button" class="totop" id="totop" aria-label="ページの先頭へ">▲</button>
 
-<script id="data" type="application/json">{"jobs":{},"tabs":[{"key":"all","name":"全国","quota":0,"ext":[],"ids":[],"avail":0,"note":""},{"key":"kanto","name":"関東","quota":0,"ext":[],"ids":[],"avail":0,"note":""},{"key":"chubu","name":"中京","quota":0,"ext":[],"ids":[],"avail":0,"note":""},{"key":"kansai","name":"関西","quota":0,"ext":[],"ids":[],"avail":0,"note":""},{"key":"kyushu","name":"九州","quota":0,"ext":[],"ids":[],"avail":0,"note":""},{"key":"kago","name":"鹿児島県","quota":0,"ext":[],"ids":[],"avail":0,"note":""},{"key":"soo","name":"曽於市","quota":0,"ext":[],"ids":[],"avail":0,"note":""},{"key":"miya","name":"都城市","quota":0,"ext":[],"ids":[],"avail":0,"note":""},{"key":"shibu","name":"志布志市","quota":0,"ext":[],"ids":[],"avail":0,"note":""},{"key":"kano","name":"鹿屋市","quota":0,"ext":[],"ids":[],"avail":0,"note":""}]}</script>
+<script id="data" type="application/json">{"jobs":{},"tabs":[{"key":"all","name":"全国","ids":[]},{"key":"kanto","name":"関東","ids":[]},{"key":"chubu","name":"中京","ids":[]},{"key":"kansai","name":"関西","ids":[]},{"key":"kyushu","name":"九州","ids":[]},{"key":"kago","name":"鹿児島県","ids":[]},{"key":"soo","name":"曽於市","ids":[]},{"key":"miya","name":"都城市","ids":[]},{"key":"shibu","name":"志布志市","ids":[]},{"key":"kano","name":"鹿屋市","ids":[]}]}</script>
 <script>
 const D=JSON.parse(document.getElementById('data').textContent);
 const J=D.jobs,TABS=D.tabs;
@@ -406,16 +393,14 @@ const J=D.jobs,TABS=D.tabs;
     kansai:'大阪府 滋賀県 京都府 兵庫県 奈良県',
     kyushu:'福岡県 佐賀県 長崎県 熊本県 大分県 宮崎県 鹿児島県'
   };
-  const CITY={soo:'曽於市',miya:'都城市',shibu:'志布志市',kano:'鹿屋市',kirishima:'霧島市'};
-  const base=TABS.find(t=>t.key==='all').ids;            // 総合点順の全件
-  TABS.push({key:'kirishima',name:'霧島市',quota:30,ext:[],ids:[],avail:0,note:''},{key:'osumi3',name:'他3大隅',tip:'東串良町・垂水市・錦江町',quota:30,ext:[],ids:[],avail:0,note:''});
+  const CITY={shibu:'志布志市',kano:'鹿屋市',kirishima:'霧島市'};
+    TABS.push({key:'kirishima',name:'霧島市',ids:[]},{key:'osumi3',name:'他3大隅',tip:'東串良町・垂水市・錦江町',ids:[]});
   {const k=TABS.findIndex(t=>t.key==='kirishima'),k0=TABS.splice(k,1)[0];TABS.splice(TABS.findIndex(t=>t.key==='shibu')+1,0,k0)}  // 霧島市は志布志市の右隣
   const BEST={all:200,kanto:50,chubu:50,kansai:50,kyushu:50,kago:50,soo:50,miya:50,shibu:30,kano:30,kirishima:30,osumi3:30};
   TABS.forEach(t=>{
     t.q0=BEST[t.key]||50;
     if(t.key==='soo')t.tip='曽於市・大崎町';if(t.key==='miya')t.tip='都城市・三股町';
     if(t.key==='all')return;
-    const ext=new Set(t.ext||[]);
     let f;
     if(REG[t.key]){const ps=new Set(REG[t.key].split(' '));f=j=>ps.has(j.pref)}
     else if(t.key==='kago')f=j=>j.pref==='鹿児島県';
@@ -424,16 +409,14 @@ const J=D.jobs,TABS=D.tabs;
     else if(CITY[t.key])f=j=>j.city===CITY[t.key];
     else if(t.key==='osumi3'){const cs=new Set(['肝属郡東串良町','垂水市','肝属郡錦江町']);f=j=>cs.has(j.city)}
     else return;
-    const ids=base.filter(id=>f(J[id])||ext.has(id));
-    t.ids=ids;t.quota=ids.length;TABF[t.key]=f;
+    TABF[t.key]=f;
   });
 })();
 const CATS=[['労働条件・報酬',50,'#2f8cff'],['勤務地・生活環境',20,'#ff9f1c'],['仕事内容・適性',6,'#22b573'],['育成・職場環境',14,'#ff6b9d'],['企業の健全性',10,'#8b6bff']];
 const FILTERS=[['tr','転勤なし'],['dorm','寮・社宅あり'],['car','マイカー通勤可'],['d120','年休120日以上'],['wk','土日休み'],['lo','残業10時間以内'],['bonus','賞与あり'],['nofix','固定残業の記載なし'],['qual','資格取得支援'],['day','夜勤なし'],['full','正社員のみ']];
 const PAGE=200;
-const state={match:null,tab:0,q:'',sort:'rank',pref:'',flt:new Set(),fav:false,limit:PAGE};
+const state={match:null,tab:0,q:'',sort:'rank',pref:'',flt:new Set(),fav:false,list:false,limit:PAGE};
 let favs=new Set();
-state.list=false;
 try{favs=new Set(JSON.parse(localStorage.getItem('soo-kyujin-fav')||'[]'))}catch(e){}
 const saveFav=()=>{try{localStorage.setItem('soo-kyujin-fav',JSON.stringify([...favs]))}catch(e){}};
 const $=id=>document.getElementById(id);
@@ -453,46 +436,43 @@ const qdesc=()=>QG.length?` ／ <span class="qcond">検索：${QG.map(g=>g.lengt
 const man=n=>n==null?'不明':(n/10000).toFixed(n%10000===0?0:1)+'万円';
 const scoreColor=t=>t>=70?'#22b573':t>=60?'#2f8cff':t>=50?'#ff9f1c':'#b8c0d0';
 
-/* 実際に表示される件数（CSV読込後は「CSVに掲載なし」を除く） */
-const shownIds=ids=>window.csvLoaded?ids.filter(id=>J[id].csv!=='none'):ids;
 const BRK={kanto:['東京都','神奈川県','千葉県','埼玉県','群馬県','栃木県','茨城県'],chubu:['愛知県','三重県','静岡県','岐阜県'],kansai:['大阪府','滋賀県','京都府','兵庫県','奈良県'],kyushu:['福岡県','鹿児島県','宮崎県','大分県','熊本県','長崎県','佐賀県']};
 function kantoBreak(t,o){
   const c={};
-  shownIds(t.ids).forEach(id=>{const p=J[id].pref;c[p]=(c[p]||0)+1});
+  t.ids.forEach(id=>{const p=J[id].pref;c[p]=(c[p]||0)+1});
   return '（'+o.map(p=>p.replace(/[都府県]$/,'')+(c[p]||0)).join('・')+'）'}
 function sooBreak(t){
-  const ids=shownIds(t.ids),o=ids.filter(id=>/大崎町$/.test(J[id].city)).length;
+  const ids=t.ids,o=ids.filter(id=>/大崎町$/.test(J[id].city)).length;
   return '（曽於市'+(ids.length-o)+'・大崎町'+o+'）'}
 function miyaBreak(t){
-  const ids=shownIds(t.ids),o=ids.filter(id=>/三股町$/.test(J[id].city)).length;
+  const ids=t.ids,o=ids.filter(id=>/三股町$/.test(J[id].city)).length;
   return '（都城市'+(ids.length-o)+'・三股町'+o+'）'}
 function buildTabs(){
-  $('tabs').innerHTML=TABS.map((t,i)=>{const cnt=shownIds(t.ids).length.toLocaleString(),hv=esc(t.tip||t.name),bd=BRK[t.key]?kantoBreak(t,BRK[t.key]):t.key==='soo'?sooBreak(t):t.key==='miya'?miyaBreak(t):'';return `<button class="tab tab-${t.key}" role="tab" data-i="${i}" aria-selected="${i===state.tab}" title="${hv}全${cnt}件${bd}"><span class="tl"><span class="t1">${esc(t.name)}<small>ベスト${t.q0}件</small></span><span class="t2">${hv}<small>全${cnt}件</small></span></span></button>`}).join('');
+  $('tabs').innerHTML=TABS.map((t,i)=>{const cnt=t.ids.length.toLocaleString(),hv=esc(t.tip||t.name),bd=BRK[t.key]?kantoBreak(t,BRK[t.key]):t.key==='soo'?sooBreak(t):t.key==='miya'?miyaBreak(t):'';return `<button class="tab tab-${t.key}" role="tab" data-i="${i}" aria-selected="${i===state.tab}" title="${hv}全${cnt}件${bd}"><span class="tl"><span class="t1">${esc(t.name)}<small>ベスト${t.q0}件</small></span><span class="t2">${hv}<small>全${cnt}件</small></span></span></button>`}).join('');
   $('tabs').querySelectorAll('.tab').forEach(b=>b.onclick=()=>{state.match=null;state.tab=+b.dataset.i;state.pref='';state.limit=TABS[state.tab].q0;buildTabs();setupTab();render();$('list').querySelectorAll('details.more[open]').forEach(d=>d.removeAttribute('open'));{const L=$('list'),T=$('tabs');window.scrollTo({top:Math.max(0,L.getBoundingClientRect().top+window.pageYOffset-T.offsetHeight-$('count').offsetHeight-6),behavior:'instant'})}});
 }
 function setupTab(){
   const t=TABS[state.tab];
-  const prefs={};t.ids.forEach(id=>{if(!window.csvLoaded||J[id].csv==='none')return;const p=J[id].pref;prefs[p]=(prefs[p]||0)+1});
+  const prefs={};t.ids.forEach(id=>{const p=J[id].pref;prefs[p]=(prefs[p]||0)+1});
   const keys=Object.keys(prefs).sort((a,b)=>prefs[b]-prefs[a]);
   $('prefbox').style.display=keys.length>1?'inline':'none';
   $('pref').innerHTML='<option value="">すべて</option>'+keys.map(k=>`<option value="${esc(k)}">${esc(k)}（${prefs[k]}）</option>`).join('');
   $('pref').value=state.pref;
   let n='';
   if(t.key==='kanto')n='関東（茨城・栃木・群馬・埼玉・千葉・東京・神奈川）の求人を全件対象にしています。';if(t.key==='chubu')n='中京（愛知・三重・静岡・岐阜）の求人を全件対象にしています。';if(t.key==='kansai')n='関西（大阪・滋賀・京都・兵庫・奈良）の求人を全件対象にしています。';if(t.key==='kyushu')n='九州（福岡・佐賀・長崎・熊本・大分・宮崎・鹿児島）の求人を全件対象にしています。';
-  const shown=shownIds(t.ids),unc=shown.filter(id=>J[id].csv==='new').length;
-  if(shown.length<t.quota&&t.key!=='soo'&&window.csvLoaded)n=`${esc(t.name)}の求人は条件に合う正社員求人が${shown.length}件のため、全件を掲載しています（目標${t.quota}件）。`;
-  if(t.key==='all')n=`全国タブは「地域」を問わず、求人票の全${shown.length.toLocaleString()}件を点数順に並べています。まず上位200件を表示し、下の「次の200件を表示」を押すと続きが見られます。都道府県で絞り込んだり、「転勤なし」「寮・社宅あり」などで自分に合う求人を探しましょう。${unc?`CSVにあるが点数未計算の求人${unc.toLocaleString()}件は、点数順の末尾に掲載しています。`:''}`;
-  if(t.key==='miya')n='都城市・三股町（宮崎県）の求人を全件対象にしています。';if(t.key==='soo'){const ex=shown.filter(id=>J[id].city==='曽於郡大崎町').length;n=ex?`曽於市内の求人${shown.length-ex}件に加え、曽於郡大崎町の求人${ex}件（「曽於郡大崎町」の印付き）を掲載しています。`:(window.csvLoaded&&shown.length<t.quota?`曽於市内の正社員求人は${shown.length}件のため、全件を掲載しています（目標${t.quota}件）。`:'')}
+  const shown=t.ids;
+  if(t.key==='all')n=`全国タブは「地域」を問わず、求人票の全${shown.length.toLocaleString()}件を点数順に並べています。まず上位200件を表示し、下の「次の200件を表示」を押すと続きが見られます。都道府県で絞り込んだり、「転勤なし」「寮・社宅あり」などで自分に合う求人を探しましょう。`;
+  if(t.key==='miya')n='都城市・三股町（宮崎県）の求人を全件対象にしています。';if(t.key==='soo'){const ex=shown.filter(id=>J[id].city==='曽於郡大崎町').length;n=ex?`曽於市内の求人${shown.length-ex}件に加え、曽於郡大崎町の求人${ex}件（「曽於郡大崎町」の印付き）を掲載しています。`:''}
   $('notice').innerHTML=n?`<details class="notice nacc"><summary>💡 この表示についての説明</summary><div class="nbody">${n}</div></details>`:'';
   {const d=$('notice').querySelector('details');if(d&&!window.matchMedia('(max-width:600px)').matches)d.open=true}
 }
 function chipsBuild(){
-  $('chips').innerHTML='<label class="lb">絞り込み</label>'+FILTERS.map(([k,l])=>`<button type="button" class="chip" data-k="${k}" aria-pressed="${state.flt.has(k)}">${l}</button>`).join('')+`<button type="button" class="chip" data-k="__fav" data-tip="★を付けた「気になる求人」だけを表示します。もう一度押すと全件に戻ります" aria-pressed="${state.fav}"><span class="ys">★</span> 気になる(${favs.size})</button>`;
+  $('chips').innerHTML='<span class="lb">絞り込み</span>'+FILTERS.map(([k,l])=>`<button type="button" class="chip" data-k="${k}" aria-pressed="${state.flt.has(k)}">${l}</button>`).join('')+`<button type="button" class="chip" data-k="__fav" data-tip="★を付けた「気になる求人」だけを表示します。もう一度押すと全件に戻ります" aria-pressed="${state.fav}"><span class="ys">★</span> 気になる(${favs.size})</button>`;
   $('chips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k==='__fav')state.fav=!state.fav;else state.flt.has(k)?state.flt.delete(k):state.flt.add(k);state.limit=TABS[state.tab].q0;chipsBuild();render()});
 }
 function getList(){
   const t=TABS[state.tab];
-  let arr=state.match?state.match.ids.map((id,i)=>({id,rank:i+1,j:J[id],pct:state.match.pct[i]})):t.ids.map((id,i)=>({id,rank:i+1,j:J[id]})).filter(x=>window.csvLoaded&&x.j.csv!=='none');arr.forEach((x,i)=>x.rank=i+1);window.baseN=arr.length;
+  let arr=state.match?state.match.ids.map((id,i)=>({id,rank:i+1,j:J[id],pct:state.match.pct[i]})):t.ids.map((id,i)=>({id,rank:i+1,j:J[id]}));arr.forEach((x,i)=>x.rank=i+1);window.baseN=arr.length;
   setQuery(state.q);const q=QL;
   arr=arr.filter(({id,j})=>{
     if(state.pref&&j.pref!==state.pref)return false;
@@ -507,23 +487,22 @@ function getList(){
   return arr;
 }
 function fact(label,val,cls){return `<div class="fact ${cls||''}"><i>${label}</i><b>${val}</b></div>`}
-const COREG={};
 function card(it){
-  const j=it.j,t=TABS[state.tab],key=t.key+':'+j.no;COREG[j.no]=j;
+  const j=it.j,t=TABS[state.tab],key=t.key+':'+j.no;
   const rc=it.rank===1?'r1':it.rank===2?'r2':it.rank===3?'r3':'';
-  const un=j.total==null,col=un?'#b8c0d0':scoreColor(j.total),pct=un?0:Math.min(100,j.total);
+  const col=scoreColor(j.total),pct=Math.min(100,j.total);
   const dOpen=HLT&&[j.work,j.biz,j.notes,j.no,j.kno,j.office].some(x=>x&&HLT.test(x))?' open':'';
   const tags=[];
   if(t.key==='soo'&&/大崎町$/.test(j.city))tags.unshift('曽於郡大崎町');if(it.pct!=null)tags.unshift('🎯 希望と'+it.pct+'%一致');if(j.f.tr)tags.push('転勤なし');if(j.f.dorm)tags.push('寮・社宅');if(j.f.d120)tags.push('年休120日+');if(j.f.lo)tags.push('残業少');if(j.f.wk)tags.push('土日休み');if(j.f.qual)tags.push('資格支援');if(j.f.car)tags.push('マイカーOK');
-  if(j.etype&&j.etype!=='正社員')tags.push(esc(j.etype));if(j.csv==='chg')tags.push(j.rc?'CSV更新あり（点数を再計算）':'CSV更新あり');if(j.csv==='none')tags.push('CSVに掲載なし');
+  if(j.etype&&j.etype!=='正社員')tags.push(esc(j.etype));
   const otTxt=j.otn==='なし'?'なし':(j.ot==null?'不明':'月'+j.ot+'時間');
   const bon=j.bonus==='あり'?(j.bm?'あり（約'+j.bm+'ヶ月）':'あり'):'なし';
-  const bars=un?'':CATS.map(([n,m,c],i)=>`<div class="bar"><div class="t"><span>${n}</span><span>${j.cat[i]} / ${m}</span></div><div class="tr"><div class="fl" style="width:${Math.min(100,j.cat[i]/m*100)}%;background:${c}"></div></div></div>`).join('');
+  const bars=CATS.map(([n,m,c],i)=>`<div class="bar"><div class="t"><span>${n}</span><span>${j.cat[i]} / ${m}</span></div><div class="tr"><div class="fl" style="width:${Math.min(100,j.cat[i]/m*100)}%;background:${c}"></div></div></div>`).join('');
   return `<article class="card">
   <div class="top">
-    <div class="rank ${rc}"><span>${it.pct!=null?'おすすめ':un?'未計算':t.name}</span><b>${un?'—':it.rank+'位'}</b></div>
-    <div class="ttl"><h2 class="coname" data-co="${esc(j.no)}" title="ダブルクリックで会社情報・評価を別画面で表示">${hl(j.co)}</h2><div class="job">${hl(j.job)}${j.occ?`<span class="occ">【${hl(j.occ)}】</span>`:''}</div><div class="loc">📍 ${hl(j.addr)}${j.acc?'（'+hl(j.acc)+'）':''}</div></div>
-    <div class="score" style="background:conic-gradient(${col} ${pct}%, #eef1f7 0)"><div><span><b>${un?'—':j.total}</b><small>${un?'点数未計算':(j.estp?'推定 /100':(j.rc?'再計算 /100':'/ 100点'))}</small></span></div></div>
+    <div class="rank ${rc}"><span>${it.pct!=null?'おすすめ':t.name}</span><b>${it.rank}位</b></div>
+    <div class="ttl"><h2>${hl(j.co)}</h2><div class="job">${hl(j.job)}${j.occ?`<span class="occ">【${hl(j.occ)}】</span>`:''}</div><div class="loc">📍 ${hl(j.addr)}${j.acc?'（'+hl(j.acc)+'）':''}</div></div>
+    <div class="score" style="background:conic-gradient(${col} ${pct}%, #eef1f7 0)"><div><span><b>${j.total}</b><small>/ 100点</small></span></div></div>
   </div>
   <div class="tags">${tags.map((x,i)=>`<span class="tag ${i%2?'b':''}">${x}</span>`).join('')}</div>
   <div class="facts">
@@ -559,12 +538,12 @@ function condDesc(){
   if(state.sort!=='rank'){const o=$('sort').selectedOptions[0];if(o)c.push('↕'+esc(o.textContent.replace(/（.*$/,'')))}
   FILTERS.forEach(([k,l])=>{if(state.flt.has(k))c.push(esc(l))});
   if(state.fav)c.push('★気になる');
-  return (c.length?' ／ <span class="qcond2">絞り込み：'+c.map(x=>'<span class="qc">'+x+'</span>').join('')+'</span>':'')+' <button type="button" class="chg" id="chg">🔍 条件を変更</button>';
+  return (c.length?' ／ 絞り込み：'+c.map(x=>'<span class="qc">'+x+'</span>').join(''):'')+' <button type="button" class="chg" id="chg">🔍 条件を変更</button>';
 }
 const stickyOff=()=>$('tabs').offsetHeight;
 function render(){
   const arr=getList(),t=TABS[state.tab],view=arr.slice(0,state.limit),bn=window.baseN||0;
-  $('count').innerHTML=state.match?`🎯 <b>質問で選んだ最適求人</b>：<b>${view.length}件</b> <span class="qcond2">${state.match.tags.map(x=>'<span class="qc">'+x+'</span>').join('')}</span> <button type="button" class="chg" id="mclr">✕ 解除</button>`+condDesc():`<b>${t.name}</b>：<b>${view.length.toLocaleString()}件</b> を表示中（${arr.length<bn?'条件に合う'+arr.length.toLocaleString()+'件／':''}全${bn.toLocaleString()}件）`+qdesc()+condDesc();
+  $('count').innerHTML=state.match?`🎯 <b>質問で選んだ最適求人</b>：<b>${view.length}件</b> ${state.match.tags.map(x=>'<span class="qc">'+x+'</span>').join('')} <button type="button" class="chg" id="mclr">✕ 解除</button>`+condDesc():`<b>${t.name}</b>：<b>${view.length.toLocaleString()}件</b> を表示中（${arr.length<bn?'条件に合う'+arr.length.toLocaleString()+'件／':''}全${bn.toLocaleString()}件）`+qdesc()+condDesc();
   const left=arr.length-view.length;
   $('morewrap').innerHTML=left>0?`<button type="button" class="more-btn" id="more">▼ 次の${Math.min(PAGE,left)}件を表示（残り${left.toLocaleString()}件）</button>`:'';
   if(left>0)$('more').onclick=()=>{state.limit+=PAGE;render()};
@@ -577,9 +556,9 @@ function bindStars(root){root.querySelectorAll('.star').forEach(b=>b.onclick=ev=
 /* ===== 一覧（表）表示 ===== */
 function listTable(view){
   const t=TABS[state.tab];
-  const rows=view.map((it,n)=>{const j=it.j,un=j.total==null,key=t.key+':'+j.no;COREG[j.no]=j;
+  const rows=view.map((it,n)=>{const j=it.j,key=t.key+':'+j.no;
     const ot=j.otn==='なし'?'なし':(j.ot==null?'不明':j.ot+'h');
-    return `<tr class="lr" data-n="${n}" tabindex="0"><td class="c">${un?'—':it.rank}</td><td class="c sc" style="color:${un?'#8a93a6':scoreColor(j.total)}">${un?'未計算':j.total}</td><td class="nm"><b class="coname" data-co="${esc(j.no)}" title="ダブルクリックで会社情報・評価を別画面で表示">${hl(j.co)}</b><span>${hl(j.job)}</span></td><td>${hl(j.pref)}${j.city?' '+hl(j.city):''}</td><td class="r">${man(j.base)}</td><td class="r">${j.days==null?'不明':j.days+'日'}</td><td class="c">${ot}</td><td class="c">${j.bonus==='あり'?'あり':'なし'}</td><td class="c">${esc(j.tr||'不明')}</td><td class="c"><button class="star rs" aria-pressed="${favs.has(key)}" data-key="${esc(key)}" title="気になる">${favs.has(key)?'★':'☆'}</button></td></tr>`}).join('');
+    return `<tr class="lr" data-n="${n}" tabindex="0"><td class="c">${it.rank}</td><td class="c sc" style="color:${scoreColor(j.total)}">${j.total}</td><td class="nm"><b>${hl(j.co)}</b><span>${hl(j.job)}</span></td><td>${hl(j.pref)}${j.city?' '+hl(j.city):''}</td><td class="r">${man(j.base)}</td><td class="r">${j.days==null?'不明':j.days+'日'}</td><td class="c">${ot}</td><td class="c">${j.bonus==='あり'?'あり':'なし'}</td><td class="c">${esc(j.tr||'不明')}</td><td class="c"><button class="star rs" aria-pressed="${favs.has(key)}" data-key="${esc(key)}" title="気になる">${favs.has(key)?'★':'☆'}</button></td></tr>`}).join('');
   return `<div class="tblwrap"><table class="jt"><thead><tr><th>順位</th><th>点数</th><th>会社名・職種</th><th>勤務地</th><th>基本給</th><th>年休</th><th>残業</th><th>賞与</th><th>転勤</th><th>★</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 function bindRows(view){
@@ -589,71 +568,6 @@ function bindRows(view){
   tb.querySelectorAll('tr.lr').forEach(tr=>{tr.onclick=()=>toggle(tr);tr.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle(tr)}}});
 }
 
-/* ===== 事業所名ダブルクリック → 会社情報・評価を別画面（別ウィンドウ）で表示 ===== */
-function coPopupHtml(j){
-  const co=j.co||'',q=encodeURIComponent,area=[j.pref,j.city].filter(Boolean).join('');
-  const un=j.total==null,col=un?'#b8c0d0':scoreColor(j.total),pct=un?0:Math.min(100,j.total);
-  const row=(k,v)=>`<tr><th>${k}</th><td>${v}</td></tr>`;
-  const otTxt=j.otn==='なし'?'なし':(j.ot==null?'不明':'月'+j.ot+'時間');
-  const bon=j.bonus==='あり'?(j.bm?'あり（約'+j.bm+'ヶ月）':'あり'):'なし';
-  const bars=un?'<p class="mut">点数は未計算です。</p>':CATS.map(([n,m,c],i)=>`<div class="bar"><div class="t"><span>${n}</span><b>${j.cat[i]} / ${m}</b></div><div class="tr"><div class="fl" style="width:${Math.min(100,j.cat[i]/m*100)}%;background:${c}"></div></div></div>`).join('');
-  const hp=j.hp&&/^https?:\/\//i.test(j.hp)?`<a href="${esc(j.hp)}" target="_blank" rel="noopener noreferrer">${esc(j.hp)}</a>`:'記載なし';
-  const links=[
-    ['🔍 会社名で検索','https://www.google.com/search?q='+q(co)],
-    ['💬 口コミ・評判','https://www.google.com/search?q='+q(co+' 口コミ 評判')],
-    ['🏢 OpenWork（社員の声）','https://www.google.com/search?q='+q('site:openwork.jp '+co)],
-    ['📰 ニュース','https://www.google.com/search?tbm=nws&q='+q(co)],
-    ['⚠️ 労働法違反・送検の報道','https://www.google.com/search?q='+q(co+' 労働基準法違反 送検 OR 是正勧告')],
-    ['📍 地図（'+(j.addr?'就業場所':'会社')+'）','https://www.google.com/maps/search/'+q((j.addr||area)+' '+co)]
-  ].map(([n,u])=>`<a class="lk" href="${u}" target="_blank" rel="noopener noreferrer">${n}</a>`).join('');
-  return `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(co)}｜会社情報と評価</title>
-<style>
-:root{--ink:#2b3445;--sub:#6b7488;--line:#e8e2d0;--blue:#2f8cff;--blue2:#e6f1ff;--orange:#ff9f1c;--green:#22b573;--red:#e8590c}
-*{box-sizing:border-box}body{margin:0;background:#fff9ec;color:var(--ink);font-family:"Hiragino Maru Gothic ProN","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",sans-serif;line-height:1.5;font-size:13px}
-header{background:linear-gradient(135deg,#4aa3ff,#69c5ff 55%,#ffd36b 130%);color:#fff;padding:10px 16px 16px;display:flex;gap:12px;align-items:center}
-header .t{flex:1;min-width:0}header h1{margin:0;font-size:18px;line-height:1.35;word-break:break-all}header p{margin:0;font-size:12px;opacity:.95}
-.score{flex:0 0 auto;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(${col} ${pct}%,#ffffff55 0)}
-.score div{width:50px;height:50px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;text-align:center;line-height:1}
-.score b{font-size:18px;display:block}.score small{font-size:9px;color:var(--sub);font-weight:700}
-main{max-width:1100px;margin:-10px auto 16px;padding:0 10px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:stretch}.grid>section{margin:0}@media(max-width:700px){.grid{grid-template-columns:1fr}}
-section{background:#fff;border-radius:14px;box-shadow:0 4px 14px rgba(70,80,120,.09);padding:8px 12px;margin:8px 0}
-h2{margin:0 0 4px;font-size:14px}table{width:100%;border-collapse:collapse;font-size:12.5px}th{width:6.5em;text-align:left;color:var(--sub);vertical-align:top;padding:2px 6px 2px 0;white-space:nowrap}td{padding:2px 0;border-bottom:1px dashed var(--line);word-break:break-all}tr:last-child td{border-bottom:0}
-.bar{margin:4px 0}.bar .t{display:flex;justify-content:space-between;font-size:12px}.tr{height:7px;background:#eef1f7;border-radius:9px;overflow:hidden}.fl{height:100%;border-radius:9px}
-ul{margin:2px 0;padding-left:1.3em;font-size:12.5px;line-height:1.45}.good li::marker{color:var(--green)}.warn li::marker{color:var(--red)}
-.mut{color:var(--sub);font-size:12px;margin:2px 0}.lks{display:grid;grid-template-columns:repeat(2,1fr);gap:5px;margin-top:4px}
-a.lk{display:block;text-align:center;text-decoration:none;font-weight:700;font-size:12px;color:var(--blue);background:var(--blue2);border-radius:8px;padding:5px 4px}a.lk:hover{background:#d3e7ff}
-a{color:var(--blue)}.cl{display:block;margin:10px auto 0;border:0;background:var(--blue);color:#fff;font:inherit;font-weight:800;padding:6px 24px;border-radius:99px;cursor:pointer}
-</style></head><body>
-<header><div class="t"><h1>${esc(co)}</h1><p>${esc(j.job||'')}${j.occ?'【'+esc(j.occ)+'】':''}</p><p>📍 ${esc(j.addr||area||'')}${j.acc?'（'+esc(j.acc)+'）':''}</p></div>
-<div class="score"><div><span><b>${un?'—':j.total}</b><small>${un?'未計算':'/ 100点'}</small></span></div></div></header>
-<main>
-<div class="grid">
-<section><h2>🏢 会社情報</h2><table>
-${row('事業内容',esc(j.biz||'記載なし'))}${row('設立',esc(j.est||'不明'))}${row('従業員数',j.emp?j.emp.toLocaleString()+'名':'不明')}
-${row('所在地',esc(j.addr||area||'不明'))}${row('雇用形態',esc(j.etype||'不明'))}${row('ホームページ',hp)}
-${row('求人番号',esc(j.no)+'（'+esc(j.office||'')+'安定所）')}</table></section>
-<section><h2>📊 評価（総合 ${un?'未計算':j.total+'点'}）</h2>${bars}</section>
-<section><h2>📌 主な条件</h2><table>
-${row('基本給',man(j.base))}${row('月給（手当込）',man(j.gross))}${row('年間休日',j.days==null?'不明':j.days+'日')}${row('残業',otTxt)}${row('賞与',bon)}${row('転勤',esc(j.tr||'不明'))}${row('休日',esc(j.hol||''))}${row('勤務時間',esc(j.hours||''))}${row('募集人数',j.n+'名')}</table></section>
-<section class="good"><h2>👍 評価の理由（よい点）</h2><ul>${(j.good&&j.good.length)?j.good.map(x=>`<li>${esc(x)}</li>`).join(''):'<li>目立つ加点項目は少なめ</li>'}</ul></section>
-<section class="warn"><h2>🔎 確認したい点</h2>${(j.warn&&j.warn.length)?`<ul>${j.warn.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<p class="mut">大きな注意点は見つかりませんでした。詳細は原本で確認しましょう。</p>'}</section>
-<section><h2>🌐 外部サイトで調べる</h2><p class="mut">口コミなどの外部の評価は、下のリンク（検索結果）から確認できます。口コミは個人の感想なので、複数を見比べ、先生にも相談しましょう。</p><div class="lks">${links}</div></section>
-</div>
-<button class="cl" onclick="window.close()">閉じる</button>
-</main></body></html>`;
-}
-function coOpen(no){
-  const j=COREG[no];if(!j)return;
-  const w=window.open('','co_'+no,'width=1100,height=680,scrollbars=yes,resizable=yes');
-  if(!w){alert('別画面がブロックされました。ブラウザのポップアップを許可してください。');return}
-  w.document.open();w.document.write(coPopupHtml(j));w.document.close();w.focus();
-}
-$('list').addEventListener('dblclick',e=>{
-  const el=e.target.closest&&e.target.closest('.coname');if(!el)return;
-  e.preventDefault();e.stopPropagation();
-  const s=window.getSelection&&window.getSelection();if(s)s.removeAllRanges();
-  coOpen(el.dataset.co);
-});
 $('listview').onclick=()=>{state.list=!state.list;$('listview').setAttribute('aria-pressed',state.list);$('listview').textContent=state.list?'🗂 カード':'📋 一\u00a0\u00a0覧';render()};
 function csvSave(){
   const arr=getList(),t=TABS[state.tab];
@@ -671,12 +585,12 @@ $('sort').onchange=e=>{state.sort=e.target.value;state.limit=TABS[state.tab].q0;
 $('pref').onchange=e=>{state.pref=e.target.value;state.limit=TABS[state.tab].q0;render()};
 $('reset').onclick=()=>{state.match=null;state.limit=TABS[state.tab].q0;state.q='';state.sort='rank';state.pref='';state.flt.clear();state.fav=false;$('q').value='';$('sort').value='rank';$('pref').value='';chipsBuild();render()};
 $('totop').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
-window.csvLoaded=false;$('totalcnt').textContent='';
+window.csvLoaded=false;
 buildTabs();setupTab();chipsBuild();render();
 window.matchMedia('(max-width:600px)').addEventListener('change',e=>{document.querySelectorAll('#notice details,#csvstat details').forEach(d=>d.open=!e.matches)});
 document.addEventListener('click',ev=>{if(ev.target.id==='chg'){const P=document.querySelector('.panel');window.scrollTo({top:Math.max(0,P.getBoundingClientRect().top+window.pageYOffset-stickyOff()-6),behavior:'instant'});$('q').focus({preventScroll:true})}});
 (function(){const r=()=>document.documentElement.style.setProperty('--th',stickyOff()+'px');r();if(window.ResizeObserver)new ResizeObserver(r).observe($('tabs'));addEventListener('resize',r)})();
-/* ===== CSV読込（C:\test\kyujin2026.csv）===== */
+/* ===== CSV読込 ===== */
 const CSV_URL='https://soo-hs.github.io/soohs/kyujin/kyujin2026.csv';
 function parseCsv(t){const R=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){r.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;r.push(f);f='';R.push(r);r=[]}else f+=c}if(f!==''||r.length){r.push(f);R.push(r)}return R}
 /* ===== 点数の計算：「高校求人票の生徒側評価項目と条件」（5カテゴリー・14項目・100点）に沿って、CSVの記載から全件を計算する ===== */
@@ -737,7 +651,7 @@ function rcExtract(g){
   x.gradRec=(g('卒業生の入社実績')!==''&&!/^(なし|無|0)$/.test(g('卒業生の入社実績')))||RX.grad.test(T);
   x.stay=RX.stay.test(T);x.young=RX.young.test(T);x.safe=RX.safe.test(T);x.cert=RX.cert.test(T);
   x.visit=g('職場見学の受け入れ')==='可';
-  x.emp=rcNum(g('従業員数（企業全体）'));x.ey=rcEstYear(g('設立'));x.cap=rcCapital(g('資本金'));x.bizLen=0;
+  x.emp=rcNum(g('従業員数（企業全体）'));x.ey=rcEstYear(g('設立'));x.cap=rcCapital(g('資本金'));
   return x}
 /* 基本給は「全求人中の順位」で採点する（正社員／正社員以外の月給／時給・日給は別々に順位づけ） */
 const rcGroup=(etype,b)=>b<50000?'h':(etype==='正社員'?'f':'o');
@@ -821,18 +735,18 @@ function rcParse(no,r,g,occKey){
   const x=rcExtract(k=>g(r,k));
   let n=['求人数（通勤）','求人数（住込）','求人数（不問）'].reduce((a,k)=>a+(rcNum(g(r,k))||0),0);if(!n)n=rcNum(g(r,'募集人数'))||0;
   const hp0=g(r,'ホームページ');
-  const j={no,kno:g(r,'管理番号'),co:g(r,'事業所名'),job:g(r,'職種'),pref,city,ext:false,addr,acc:x.acc,emp:x.emp,est:g(r,'設立'),biz:g(r,'事業内容'),work:x.work,
+  const j={no,kno:g(r,'管理番号'),co:g(r,'事業所名'),job:g(r,'職種'),pref,city,addr,acc:x.acc,emp:x.emp,est:g(r,'設立'),biz:g(r,'事業内容'),work:x.work,
     notes:[g(r,'特記事項'),g(r,'補足事項'),g(r,'会社の特長')].filter(Boolean).join('\n'),
     base:x.base,gross:x.gross,bonus:x.bonus==='あり'?'あり':(x.bonus||'不明'),bm:x.bm,days:x.days,hol:x.hol,ot:x.ot,otn:x.otn,hours:x.h1,tr:x.tr,car:x.car,
     hp:hp0?(/^https?:/i.test(hp0)?hp0:'https://'+hp0):'',office:g(r,'受付安定所').replace(/公共職業安定所$/,''),n,sec:g(r,'二次募集の有無')==='あり',occ:occKey?g(r,occKey):'',
-    etype:g(r,'雇用形態'),total:null,cat:null,pat:[0,0,0,0],good:[],warn:[],csv:'ok',
+    etype:g(r,'雇用形態'),total:null,cat:null,pat:[0,0,0,0],good:[],warn:[],
     upd:g(r,'最終更新日時')};
   return {j,x}}
 function csvStatus(k,h){const e=$('csvstat');if(!e)return;
   if(h&&k==='ok'){e.innerHTML=`<details class="notice nacc" style="background:#e3f8ee;border-left-color:#22b573"><summary>✅ CSVを読み込みました（タップで詳細）</summary><div class="nbody">${h}</div></details>`;const d=e.querySelector('details');if(d&&!window.matchMedia('(max-width:600px)').matches)d.open=true;return}
   e.innerHTML=h?`<div class="notice" style="${k==='ng'?'background:#ffeadb;border-left-color:#e8590c':''}">${h}</div>`:''}
 
-function applyCsv(buf,name){
+function applyCsv(buf){
   let t=new TextDecoder('utf-8').decode(buf);
   if(t.indexOf('求人番号')<0)t=new TextDecoder('shift_jis').decode(buf);
   const R=parseCsv(t.replace(/^﻿/,'')),ix={};
@@ -859,14 +773,13 @@ function applyCsv(buf,name){
   for(const k of Object.keys(J))delete J[k];
   TABS.forEach(t=>{t.ids=[]});
   for(const o of recs){const id='j'+o.seq;J[id]=o.j;TABS.forEach(t=>{const f=window.TABF&&window.TABF[t.key];if(f&&f(o.j))t.ids.push(id)})}
-  TABS.forEach(t=>{t.quota=t.ids.length});
   window.csvLoaded=true;
   const tot=recs.length;
   $('totalcnt').textContent='求人票 全'+tot.toLocaleString()+'件より';
   csvStatus('ok',`✅ <b>最新のkyujin2026.csv</b> を読み込み、受付した求人票<b>全${tot.toLocaleString()}件</b>（正社員${full.toLocaleString()}件・それ以外${(tot-full).toLocaleString()}件）の点数を再計算して順位を更新しました。`+(newest?`（CSV内の最終更新：${esc(newest.s)}）`:''));
   buildTabs();setupTab();chipsBuild();render();
 }
-const readF=async f=>{try{applyCsv(await f.arrayBuffer(),f.name)}catch(e){csvStatus('ng','⚠ CSVを読み込めませんでした：'+esc(e.message))}};
+const readF=async f=>{try{applyCsv(await f.arrayBuffer())}catch(e){csvStatus('ng','⚠ CSVを読み込めませんでした：'+esc(e.message))}};
 function xhr(u){return new Promise((ok,ng)=>{const x=new XMLHttpRequest();x.open('GET',u);x.responseType='arraybuffer';x.onload=()=>x.response&&x.response.byteLength?ok(x.response):ng(new Error('empty'));x.onerror=()=>ng(new Error('blocked'));x.send()})}
 const idb=(m,v)=>new Promise((ok,ng)=>{const q=indexedDB.open('soo-navi',1);q.onupgradeneeded=()=>q.result.createObjectStore('h');q.onerror=()=>ng(q.error);q.onsuccess=()=>{const s=q.result.transaction('h',m==='get'?'readonly':'readwrite').objectStore('h');const x=m==='get'?s.get('csv'):s.put(v,'csv');x.onsuccess=()=>ok(x.result);x.onerror=()=>ng(x.error)}});
 async function pick(){
@@ -881,7 +794,7 @@ addEventListener('drop',e=>{e.preventDefault();const f=e.dataTransfer.files[0];i
   csvStatus('','⏳ 最新の kyujin2026.csv を読み込み中です…（全件の点数を再計算します）');
   let buf=null;
   try{buf=await fetch(CSV_URL,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>xhr(CSV_URL))}catch(e){}
-  if(buf){try{applyCsv(buf,'soo-hs.github.io/soohs/kyujin/kyujin2026.csv');return}catch(e){csvStatus('ng','⚠ インターネット上の kyujin2026.csv は取得できましたが、内容を読み取れませんでした：'+esc(e.message)+'。「CSV選択」で kyujin2026.csv を指定してください。');return}}
+  if(buf){try{applyCsv(buf);return}catch(e){csvStatus('ng','⚠ インターネット上の kyujin2026.csv は取得できましたが、内容を読み取れませんでした：'+esc(e.message)+'。「CSV選択」で kyujin2026.csv を指定してください。');return}}
   try{const h=await idb('get');if(h){if(await h.queryPermission({mode:'read'})==='granted'){await readF(await h.getFile());return}
     csvStatus('ng','インターネット上の kyujin2026.csv を読み込めませんでした。右のボタンで前回のCSVを読み込めます。（読み込めるまで求人は表示されません）');
     $('csvpick').onclick=async()=>{try{if(await h.requestPermission({mode:'read'})==='granted')await readF(await h.getFile());else pick()}catch(e){pick()}};return}}catch(e){}
@@ -889,11 +802,9 @@ addEventListener('drop',e=>{e.preventDefault();const f=e.dataTransfer.files[0];i
 })();
 </script>
 
-<script id="mx" type="application/json">{}</script>
 <script>
 /* ===== 質問で最適求人（job_match.html の質問・照合ロジックを取り込み） ===== */
 (function(){
-const MX=JSON.parse(document.getElementById('mx').textContent);
 const CN=['製造・技能','建設・設備・電気','事務・営業・販売','介護・医療・福祉・保育','運輸・物流・警備','飲食・サービス・美容・観光','農畜産・食品'];
 const Q=[
 {k:'type',s:'重視する軸',t:'就職先を選ぶとき、いちばん大切にしたいことは？',h:'進路指導の4つの優先順位パターンです。この答えで、ほかの質問の重みが変わります。',o:[['wlb','ワークライフバランス','休日・残業・土日休みを最優先'],['pay','手取り・生活の安定','基本給・賞与・手当・寮や社宅を重視'],['local','地元・通勤のしやすさ','転勤なし・マイカー通勤・近さを重視'],['career','キャリア・自己成長','資格取得支援・研修・育成体制を重視'],['any','まだ決められない','バランスよく探す']]},
@@ -910,7 +821,6 @@ const Q=[
 let ans={},cur=0,msg='',busy=false;
 const MSG0='まずは気軽に答えてね。正解はないので、思ったままでOKです！';
 const has=(j,r)=>j.good.some(x=>r.test(x));
-const NEAR=['曽於市','曽於郡大崎町','志布志市','都城市','鹿屋市','霧島市','姶良市','日南市','串間市','北諸県郡三股町'];
 const KYU=['福岡県','佐賀県','長崎県','熊本県','大分県','宮崎県','鹿児島県'];
 const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
 const cl=x=>Math.max(0,Math.min(1,x));
@@ -920,7 +830,7 @@ work:(j,a)=>a==='wk'?+j.f.wk:a==='day'?+j.f.day:a==='both'?avg([+j.f.wk,+j.f.day
 ot:(j,a)=>{if(a==='any')return null;const o=j.otn==='なし'?0:j.ot;if(o==null)return .4;const T=a==='o10'?10:20;return o<=T?1:o<=T+5?.5:o<=T+10?.2:0},
 base:(j,a)=>{if(a==='any')return null;const T={'21':210000,'19':190000,'175':175000}[a];if(j.base==null)return .3;return cl(1-(T-j.base)/20000)*(j.f.nofix?1:.7)},
 bonus:(j,a)=>a==='b3'?(j.bm!=null?(j.bm>=3?1:j.bm>=2?.5:.1):(j.bonus==='あり'?.35:0)):a==='full'?((j.bonus==='あり'?.4:0)+(has(j,/昇給/)?.3:0)+(has(j,/手当/)?.3:0)):a==='b1'?+(j.bonus==='あり'):null,
-area:(j,a)=>{let m;if(a==='local'){m=/^曽於/.test(j.city)?1:NEAR.includes(j.city)?.7:0;if(m&&j.tr!=='なし')m*=.7}
+area:(j,a)=>{let m;if(a==='local'){m=/^曽於/.test(j.city)?1:NEARC.includes(j.city)?.7:0;if(m&&j.tr!=='なし')m*=.7}
  else if(a==='kago')m=+(j.pref==='鹿児島県');else if(a==='minami')m=+(j.pref==='鹿児島県'||j.pref==='宮崎県');
  else if(a==='kyu')m=+KYU.includes(j.pref);else return null;return m},
 train:(j,a)=>{const q=j.f.qual?1:has(j,/資格手当/)?.4:0,t=cl((has(j,/研修制度/)?.6:0)+(has(j,/OJT/)?.5:0));return a==='qual'?q:a==='tr'?t:a==='both'?avg([q,t]):null},
@@ -930,14 +840,13 @@ cat:(j,a)=>{if(!a||!a.length||a.includes('any'))return null;return a.some(i=>j.m
 const BOOST={wlb:['days','work','ot'],pay:['base','bonus','live'],local:['area','live'],career:['train']};
 const TI={wlb:0,pay:1,local:2,career:3};
 /* ===== 5カテゴリー（労働条件・報酬50／勤務地・生活環境20／仕事内容・適性6／育成・職場環境14／企業の健全性10）の点数を土台にする ===== */
-const CMAX=[50,20,6,14,10];
 /* 「重視する軸」ごとの各カテゴリーの重み */
 const CW={wlb:[1.6,1,.6,.8,.6],pay:[1.8,1,.5,.6,.9],local:[1,1.8,.8,.6,.6],career:[1,.8,1,1.8,1],any:[1,1,1,1,1]};
 /* 各質問の答えに応じて、関係するカテゴリーの重みを上乗せ */
 const CBOOST={days:0,work:0,ot:0,base:0,bonus:0,area:1,live:1,train:3,cat:2};
 const OCC=[/溶接|製造|組立|加工|機械|工場|検査|塗装|金属|オペレーター|技能|ライン|鋳造|プレス|整備|修理/,/建設|土木|設備|電気|施工|配管|電工|工事|測量|空調|現場/,/事務|営業|販売|接客|経理|総務|受付|レジ|店舗|窓口|企画|カスタマー/,/介護|看護|医療|福祉|保育|ヘルパー|薬|リハビリ|栄養|歯科|支援員/,/運転|ドライバー|配送|運輸|物流|倉庫|警備|フォーク|輸送|運搬|配達/,/飲食|調理|厨房|サービス|美容|理容|ホテル|旅館|観光|フロント|ウェイター|クリーニング|清掃/,/農|畜産|酪農|養豚|養鶏|食品|水産|漁|園芸|林業|加工食品|飼育/];
 function classify(j){const t=[j.occ,j.job,j.work].join(' ');const r=[];OCC.forEach((re,i)=>{if(re.test(t))r.push(i)});return r}
-function catRatios(j){return j.cat?j.cat.map((v,i)=>cl(v/CMAX[i])):null}
+function catRatios(j){return j.cat?j.cat.map((v,i)=>cl(v/RC_MAX[i])):null}
 function score(id,j,boost){
  let sw=0,s=0,det={};
  const cw=(CW[ans.type]||CW.any).slice();
@@ -951,8 +860,8 @@ function score(id,j,boost){
  return{id,j,pct:sw?s/sw:0,gate:det.area===undefined||det.area>0}}
 function run(){
  const boost=BOOST[ans.type]||[],all=[];
- for(const id in J){const j=J[id];if(j.csv==='none'||j.total==null)continue;
-  const x=MX[j.no];j.mc=x?x[0]:classify(j);all.push(score(id,j,boost))}
+ for(const id in J){const j=J[id];
+  j.mc=classify(j);all.push(score(id,j,boost))}
  /* 地域などの必須条件を満たす求人を先に、その中で一致度（＋総合点）の高い順 */
  all.sort((a,b)=>(b.gate-a.gate)||(b.pct+b.j.total/1e4)-(a.pct+a.j.total/1e4));
  const out=[],seen=new Set();
@@ -994,8 +903,8 @@ let rs=null;
 function closeRes(){if(rs){rs.remove();rs=null;document.body.style.overflow=''}}
 /* 総合評価とアドバイス（求人データと回答から自動生成） */
 function evalBlock(x){
- const j=x.j,pct=x.pct,tot=j.total==null?60:j.total;
- const sc=pct*.6+tot*.4;
+ const j=x.j,pct=x.pct;
+ const sc=pct*.6+j.total*.4;
  const n=sc>=80?5:sc>=72?4:sc>=64?3:sc>=56?2:1;
  const lab=['','もう少し比べたい求人','条件次第で候補','バランスのよい求人','かなりおすすめ','最優先で検討したい求人'][n];
  const ok=[],ng=[];
@@ -1003,7 +912,7 @@ function evalBlock(x){
   const m=M[q.k](j,a);if(m==null)return;
   const t=q.s+'：'+(q.multi?a.map(v=>lbl(q.k,v)).join('・'):lbl(q.k,a));
   if(m>=.7)ok.push(t);else if(m<.5)ng.push(t)});
- let cm='希望との一致は'+pct+'%、求人票の総合点は'+(j.total==null?'未計算':j.total+'点')+'です。';
+ let cm='希望との一致は'+pct+'%、求人票の総合点は'+j.total+'点'+'です。';
  cm+=n>=4?'あなたの希望によく合う求人です。まずは職場見学を検討しましょう。':n===3?'希望に合う点が多く、候補として十分です。気になる点を確認して比べましょう。':'合う点・合わない点がはっきり分かれる求人です。他の求人と比べて判断しましょう。';
  const ad=[];
  if(j.warn&&j.warn.length)ad.push('「確認したい点」（'+esc(j.warn.slice(0,2).join('・'))+(j.warn.length>2?'ほか':'')+'）は、原本の求人票や面接・見学で必ず確認しましょう。');
@@ -1032,7 +941,6 @@ function finish(){
  document.body.appendChild(rs);document.body.style.overflow='hidden';
  const L=rs.querySelector('#jrlist');
  bindStars(L);
- L.addEventListener('dblclick',e=>{const el=e.target.closest&&e.target.closest('.coname');if(!el)return;e.preventDefault();const s=window.getSelection&&window.getSelection();if(s)s.removeAllRanges();coOpen(el.dataset.co)});
  rs.querySelector('#jrclose').onclick=closeRes;
  rs.querySelector('#jrback').onclick=()=>{closeRes();cur=Q.length-1;msg='選び直してもOK！答えを変えて、もう一度さがしてみよう。';if(!ov){ov=document.createElement('div');ov.className='jm-ov';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.onclick=e=>{if(e.target===ov)close()};document.body.appendChild(ov);document.body.style.overflow='hidden'}show()};
  rs.scrollTop=0}
