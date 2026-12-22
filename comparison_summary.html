@@ -53,7 +53,7 @@ tr.sum td{font-weight:700;border-top:2px solid var(--ln)}
 <div class="card kpic"><div><b>全体のポイント</b> <span class="sub">求人票数</span></div><div id="kpiw"><table id="kpi"></table></div></div>
 
 
-<div class="card"><b>地域分類別 集計</b> <span class="sub">濃色=うち二次(棒全体=求人票数)</span><div class="ch"><canvas id="cReg"></canvas></div><div class="cap">&nbsp;</div></div>
+<div class="card"><b>地域分類別 集計</b> <span class="sub">(棒全体=求人票数)</span><div class="ch"><canvas id="cReg"></canvas></div><div class="cap">&nbsp;</div></div>
 <div class="card"><b>2025年度</b> <span class="sub">外円=県外 / 内円=県内</span><div class="ch"><canvas id="d25"></canvas></div><div class="cap" id="c25"></div></div>
 <div class="card"><b>2026年度</b> <span class="sub">外円=県外 / 内円=県内</span><div class="ch"><canvas id="d26"></canvas></div><div class="cap" id="c26"></div></div>
 </div>
@@ -146,11 +146,12 @@ var G=["鹿児島A","鹿児島B","宮崎","九州","関西A","関西B","関西C"
 var PAL=["#e8743b","#f4a261","#e9c46a","#2a9d8f","#264f9e","#4f7fd1","#8fb0ec","#7b4fa0","#b48bd1","#c2455e","#e58a9c","#9aa5b1"];
 function gv(fn,only){return G.map(function(g){var inK=g.indexOf("鹿児島")===0;if(only==="in"&&!inK||only==="out"&&inK)return 0;return sum(fn,R.filter(function(r){return r.g===g}))})}
 function dn(id,fn,cap,x){new Chart(document.getElementById(id),{type:"doughnut",data:{labels:G,datasets:[{label:"県外",data:gv(fn,"out"),backgroundColor:PAL,borderWidth:1},{label:"県内",data:gv(fn,"in"),backgroundColor:PAL,borderWidth:1}]},
-options:{maintainAspectRatio:false,cutout:"22%",plugins:{legend:{position:"right",labels:{boxWidth:10,font:{size:FS}}},tooltip:{callbacks:{label:function(c){return c.dataset.label+" "+c.label+": "+f(c.parsed)}}}}}});
+options:{maintainAspectRatio:false,cutout:"22%",plugins:{legend:{position:"right",labels:{boxWidth:10,boxHeight:10,padding:3,font:{size:FS}}},tooltip:{callbacks:{label:function(c){return c.dataset.label+" "+c.label+": "+f(c.parsed)}}}}}});
 var i=sum(fn,IN),o=sum(fn,OUT);document.getElementById(cap).textContent="県内 "+f(i)+"("+(i/(i+o)*100).toFixed(1)+"%) / 県外 "+f(o)+"("+(o/(i+o)*100).toFixed(1)+"%)"}
 dn("d25",A,"c25");dn("d26",B,"c26");
 function stk(id,labels,r25,r26,horiz){var A2=r25[1],A1=r25[0],B2=r26[1],B1=r26[0];
 var ds=[{label:"2025年度 うち二次",data:A2,backgroundColor:C25B,stack:"s25"},{label:"2025年度 二次以外",data:A1.map(function(v,i){return v-A2[i]}),backgroundColor:C25,stack:"s25"},{label:"2026年度 うち二次",data:B2,backgroundColor:C26B,stack:"s26"},{label:"2026年度 二次以外",data:B1.map(function(v,i){return v-B2[i]}),backgroundColor:C26,stack:"s26"}];
+if(id==="cReg"){ds[0].label="2025年度 二次";ds[1].label="2025年度 一次";ds[2].label="2026年度 二次";ds[3].label="2026年度 一次";ds=[ds[1],ds[0],ds[3],ds[2]]}
 var sc={x:{stacked:true,ticks:{font:{size:FS},maxRotation:60}},y:{stacked:true,ticks:{font:{size:FS},autoSkip:false}}};
 new Chart(document.getElementById(id),{type:"bar",data:{labels:labels,datasets:ds},options:{indexAxis:horiz?"y":"x",maintainAspectRatio:false,plugins:{legend:{labels:{boxWidth:10}},tooltip:{callbacks:{footer:function(it){var c=it[0],d=c.chart.data.datasets,t=0;d.forEach(function(x){if(x.stack===c.dataset.stack)t+=x.data[c.dataIndex]});return "求人票数(一次募集) "+f(t)}}}},scales:sc}})}
 stk("cReg",G,[gv(A),gv(function(r){return r.a2})],[gv(B),gv(function(r){return r.b2})],false);
